@@ -178,3 +178,29 @@ pyrightconfig.json
 # Other
 tmp
 tmp/
+
+# Data (~25 GB) — regenerate with cyclone_tutorial/cyclone_merge_script.py
+cyclone_tutorial/data/
+*.nc
+*.7z
+*.7z.*
+
+# Scratch
+tmp/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# LaTeX build files (keep .tex, .bib and the final .pdf)
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.synctex.gz
+*.fdb_latexmk
+*.fls

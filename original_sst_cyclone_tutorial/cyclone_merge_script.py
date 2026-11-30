@@ -55,14 +55,20 @@ def fetch_and_extract_sst_7z(parts_urls, download_dir, extract_dir):
         download_from_zenodo(url, local_path)
         local_parts.append(local_path)
 
-    # 2. Sort and take the first part so py7zr can recognize multi-volume archive
-    first_part = sorted(local_parts)[0]
+    # 2. Join the split parts into one archive, in order
+    combined_path = os.path.join(download_dir, "SST_data.7z")
+    with open(combined_path, "wb") as outfile:
+        for part_path in sorted(local_parts):
+            with open(part_path, "rb") as infile:
+                while chunk := infile.read(1024 * 1024):
+                    outfile.write(chunk)
 
-    # 3. Extract with py7zr
-    print(f"\nExtracting 7z archive from {first_part} into {extract_dir} ...")
-    with py7zr.SevenZipFile(first_part, mode='r') as archive:
+    # 3. Extract the combined archive
+    print(f"\nExtracting 7z archive from {combined_path} into {extract_dir} ...")
+    with py7zr.SevenZipFile(combined_path, mode="r") as archive:
         archive.extractall(path=extract_dir)
     print("Extraction complete.\n")
+
 
     # 4. Find and return the first .nc file in extract_dir
     for root, dirs, files in os.walk(extract_dir):

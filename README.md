@@ -18,7 +18,7 @@ A re-analysis of the open **Cyclone-SST dataset** (Wu & Chandra, 2026), testing 
 
 Wu, J., & Chandra, R. (2026). *Machine learning-based correlation analysis of decadal cyclone intensity with sea surface temperature: data and tutorial.* Stochastic Environmental Research and Risk Assessment, 40, 130. Preprint: [arXiv:2506.09254](https://arxiv.org/abs/2506.09254) · Code: [sydney-machine-learning/cyclonedata-SST-GCM](https://github.com/sydney-machine-learning/cyclonedata-SST-GCM) · Data: [Zenodo 15485947](https://zenodo.org/records/15485947)
 
-Gaps we address: no reported metrics (R², CIs, p-values), SST sampled during storm passage, 6-hourly records treated as independent, unspecified SVR setup.
+What we added: TODO?
 
 ## Repository structure
 

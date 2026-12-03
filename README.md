@@ -18,19 +18,43 @@ A re-analysis of the open **Cyclone-SST dataset** (Wu & Chandra, 2026), testing 
 
 Wu, J., & Chandra, R. (2026). *Machine learning-based correlation analysis of decadal cyclone intensity with sea surface temperature: data and tutorial.* Stochastic Environmental Research and Risk Assessment, 40, 130. Preprint: [arXiv:2506.09254](https://arxiv.org/abs/2506.09254) · Code: [sydney-machine-learning/cyclonedata-SST-GCM](https://github.com/sydney-machine-learning/cyclonedata-SST-GCM) · Data: [Zenodo 15485947](https://zenodo.org/records/15485947)
 
-What we added: TODO?
+Gaps we address: no reported metrics (R², CIs, p-values), SST sampled during storm passage, 6-hourly records treated as independent, unspecified SVR setup.
 
 ## Repository structure
 
-TODO
+```
+.
+├── README.md            ← you are here
+├── DATA.md              ← what the data contains + how to process it
+├── TODO.md              ← task list and timeline
+├── SUMMARY.md           ← summary of the base paper
+├── requirements.txt
+├── cyclone_tutorial/    ← original tutorial code from Wu & Chandra (unchanged)
+│   ├── cyclone_merge_script.py   downloads + merges JTWC tracks with NOAA OI-SST
+│   ├── plot_figures.py           reproduces the paper's figures
+│   └── data/                     (not versioned, see DATA.md)
+├── src/                 ← our code
+│   ├── config.py                 paths, constants, a-priori choices (primary lag = 5 d)
+│   ├── load_data.py              robust loader + cleaning (storm IDs, coords, categories, speed)
+│   ├── features.py               one row per storm at lifetime max. intensity (LMI)
+│   ├── stats_utils.py            storm-level bootstrap, paired tests, grouped CV
+│   └── h1_prestorm_sst.py        Hypothesis 1 experiment (all results + figures)
+├── tests/               ← synthetic data generator + end-to-end tests
+├── notebooks/
+│   └── h1_colab.ipynb            run H1 on Google Colab (data on Drive)
+├── results/h1/          ← generated: CSVs, summary.md, table_h1.tex
+├── figures/h1/          ← generated: figures for the paper
+├── paper/               ← LaTeX sources + PDF (venue template)
+└── tmp/                 ← scratch outputs (not versioned)
+```
 
 ## Setup
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-# Analysis extras (if not already in requirements.txt):
-pip install statsmodels scikit-learn pyarrow
+# Needed by src/ (add them to requirements.txt if missing):
+pip install numpy pandas scipy scikit-learn matplotlib pytest
 ```
 
 ## Data
@@ -46,15 +70,41 @@ Our analysis only uses `cyclone_tutorial/data/cyclone_merged/*_SST.csv`. See **[
 
 ## Reproducing our results
 
-TODO
+All commands are run from the **repository root**.
+
+```bash
+python -m pytest tests -q            # 1. check the code on synthetic data (~40 s)
+python -m src.load_data              # 2. data audit: storm counts should match the paper
+python -m src.h1_prestorm_sst --fast # 3. quick H1 run (~30 s)
+python -m src.h1_prestorm_sst        # 4. full H1 run (~2-3 min) -> results/h1/, figures/h1/
+```
+
+Read `results/h1/summary.md` first: it contains every number for the paper, the
+verdict per basin, and the list of figures. `results/h1/table_h1.tex` can be
+`\input{}` directly in the LaTeX paper.
+
+Useful options: `--data-dir PATH` (CSV folder), `--n-boot 5000`, `--no-svr`, `--seed 1`.
+
+### On Google Colab
+
+Upload the four `cyclone_merged/*_SST.csv` files to Google Drive (the big `.nc` is not needed),
+open `notebooks/h1_colab.ipynb` in Colab and run all cells. The data and output
+folders are set with the environment variables `CYCLONE_DATA_DIR` and `CYCLONE_OUTPUT_DIR`.
 
 ## Timeline
 
-TODO?
+| Date | Milestone |
+|---|---|
+| Mon 7 Dec 2026 | Paper (LaTeX + PDF) and code pushed to this repo |
+| Mon 14 Dec 2026 (afternoon) | Presentation, 10–15 min + questions |
+| Wed 16 Dec 2026, 8:00 | Research Methodology MCQ |
 
 ## Team
 
-TODO
+- Hugo Retail
+- _…_
+- _…_
+- _…_
 
 ## Acknowledgements
 

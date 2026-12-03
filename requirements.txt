@@ -8,3 +8,5 @@ basemap
 scipy
 pygam
 scikit-learn
+numpy 
+pytest

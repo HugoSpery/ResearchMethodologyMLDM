@@ -1,3 +1,5 @@
+# TODO
+
 **Deadlines:** paper + repo **Mon 7 Dec** · presentation **Mon 14 Dec (afternoon, M1 MLDM)** · MCQ **Wed 16 Dec, 8:00**
 
 ---
@@ -21,15 +23,17 @@
 - [ ] Add `.gitignore` so the data never gets pushed
 
 ## Phase 1: Data (Mon 30 Nov → Tue 1 Dec)
-- [ ] `src/load_data.py`: load the 4 merged CSVs, build `storm_id`, parse time (see `DATA.md` §4)
-- [ ] Verify: exact column names, units, lon convention, time range, number of NaN SSTs
-- [ ] Recompute the Saffir-Simpson category with standard thresholds
-- [ ] `src/features.py`: per-storm table at LMI → wind, in-storm SST, `SST_before_{1,3,5,7,10}`, RSST, lat, translation speed, basin, year
-- [ ] Save to `tmp/storms_lmi.parquet`
+- [x] `src/load_data.py`: load the 4 merged CSVs, build `storm_id`, parse time (see `DATA.md` §4)
+- [ ] **Run `python -m src.load_data` on the REAL data** and check: storm counts ≈ paper (670/564/405/391), lat signs, time range, NaN rate
+    > If a column isn't found → paste `head -3` of one CSV and fix the candidates in `load_data.py`
+- [x] Recompute the Saffir-Simpson category with standard thresholds
+- [x] `src/features.py`: per-storm table at LMI (wind, in-storm SST, `SST_before_k`, RSST, lat, translation speed, basin, year)
 
 ## Phase 2: Experiments (Wed 2 → Thu 3 Dec)
-- [ ] **Baseline:** reproduce the paper's Fig. 8 (linear + SVR, in-storm SST), now **with** R², RMSE, Spearman ρ
-- [ ] **H1:** in-storm SST vs pre-storm SST (lags 1/3/5/7/10) vs RSST → which predicts intensity best?
+- [x] **Code** for baseline + H1 (`src/h1_prestorm_sst.py`), tested on synthetic data (`tests/`)
+- [x] **Run H1 on the real data** (`python -m src.h1_prestorm_sst` or `notebooks/h1_colab.ipynb`)
+- [ ] Read `results/h1/summary.md`, look at the 4 figures, write down the verdict per basin
+- [ ] Discuss results as a group: supported? where not? why? (→ Discussion section)
 - [ ] **H2:** quantile regression (τ = 0.5, 0.75, 0.9, 0.95) → does the SST slope grow with τ? (SST as a ceiling)
 - [ ] **H3:** robustness → one point per storm, `GroupKFold` by storm, block bootstrap over storms for CIs, per basin
 - [ ] Non-linear check: gradient boosting / SVR with tuned hyperparameters (report them!)

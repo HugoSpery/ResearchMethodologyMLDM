@@ -1,0 +1,127 @@
+{
+  "loading": {
+    "North Indian": {
+      "file": "North_Indian_hurricane_SST.csv",
+      "rows": 20088,
+      "columns_used": {
+        "id": "No_cyclone",
+        "time": "Time",
+        "lat": "lat_tenth",
+        "lon": "lon_tenth",
+        "vmax": "Speed(knots)"
+      },
+      "n_sst_lag_columns": 30,
+      "vmax_raw_min_max": [
+        -999.0,
+        150.0
+      ],
+      "masked_invalid_vmax": 223,
+      "masked_invalid_sst_values": 0,
+      "unparsed_time": 0
+    },
+    "Northwest Pacific": {
+      "file": "North_westpacificocean_hurricane_SST.csv",
+      "rows": 14851,
+      "columns_used": {
+        "id": "No_cyclone",
+        "time": "Time",
+        "lat": "lat_tenth",
+        "lon": "lon_tenth",
+        "vmax": "Speed(knots)"
+      },
+      "n_sst_lag_columns": 30,
+      "vmax_raw_min_max": [
+        5.0,
+        999.0
+      ],
+      "masked_invalid_vmax": 2274,
+      "masked_invalid_sst_values": 0,
+      "unparsed_time": 0
+    },
+    "South Indian": {
+      "file": "South_indian_hurricane_SST.csv",
+      "rows": 24104,
+      "columns_used": {
+        "id": "No_cyclone",
+        "time": "Time",
+        "lat": "lat_tenth",
+        "lon": "lon_tenth",
+        "vmax": "Speed(knots)"
+      },
+      "n_sst_lag_columns": 30,
+      "vmax_raw_min_max": [
+        10.0,
+        155.0
+      ],
+      "masked_invalid_vmax": 0,
+      "masked_invalid_sst_values": 0,
+      "unparsed_time": 0
+    },
+    "South Pacific": {
+      "file": "South_pacific_hurricane_SST.csv",
+      "rows": 12007,
+      "columns_used": {
+        "id": "No_cyclone",
+        "time": "Time",
+        "lat": "lat_tenth",
+        "lon": "lon_tenth",
+        "vmax": "Speed(knots)"
+      },
+      "n_sst_lag_columns": 30,
+      "vmax_raw_min_max": [
+        15.0,
+        155.0
+      ],
+      "masked_invalid_vmax": 0,
+      "masked_invalid_sst_values": 0,
+      "unparsed_time": 0
+    }
+  },
+  "n_records": 59683,
+  "n_storms_total": 2030,
+  "n_storms_by_basin": {
+    "North Indian": 556,
+    "Northwest Pacific": 407,
+    "South Indian": 673,
+    "South Pacific": 394
+  },
+  "paper_storm_counts": {
+    "South Indian": 670,
+    "North Indian": 564,
+    "Northwest Pacific": 405,
+    "South Pacific": 391
+  },
+  "time_range": [
+    "1969-11-14 00:00:00",
+    "2019-05-18 00:00:00"
+  ],
+  "lat_range": [
+    -50.1,
+    50.1
+  ],
+  "lon_range": [
+    29.7,
+    235.7
+  ],
+  "vmax_range_kt": [
+    5.0,
+    155.0
+  ],
+  "sst_0_range_C": [
+    9.929999351501465,
+    32.34000015258789
+  ],
+  "n_lag_columns": 30,
+  "frac_missing_sst_0": 0.1061441281436925,
+  "frac_missing_any_lag": 0.1061441281436925,
+  "records_per_storm_median": 27.0,
+  "category_counts_records": {
+    "-1": 24054,
+    "0": 22992,
+    "1": 5961,
+    "2": 2854,
+    "3": 2068,
+    "4": 1586,
+    "5": 168
+  }
+}

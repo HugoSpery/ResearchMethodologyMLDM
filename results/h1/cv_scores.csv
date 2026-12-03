@@ -1,0 +1,391 @@
+repeat,model,features,r2,rmse,group
+0,linear,in-storm SST,0.007202537088631056,32.16415685325062,All
+0,linear,pre-storm SST (3 d),0.0084710212122322,32.143602427755965,All
+0,linear,pre-storm SST (5 d),0.003933069793703781,32.217074607121134,All
+0,linear,pre-storm SST (7 d),0.0037823316671695695,32.21951227350868,All
+0,linear,in-storm SST + |lat| + year,0.030055200682649552,31.791817111168555,All
+0,linear,pre-storm SST (5 d) + |lat| + year,0.024140213078729822,31.88860735263565,All
+1,linear,in-storm SST,0.008800030028408568,32.13826904555215,All
+1,linear,pre-storm SST (3 d),0.010277358553186122,32.11430996193886,All
+1,linear,pre-storm SST (5 d),0.005820792962304866,32.18653159923747,All
+1,linear,pre-storm SST (7 d),0.006005340781856661,32.18354409463817,All
+1,linear,in-storm SST + |lat| + year,0.031490045107831044,31.768293507463362,All
+1,linear,pre-storm SST (5 d) + |lat| + year,0.02591204327120178,31.859644755692905,All
+2,linear,in-storm SST,0.009102251175175047,32.13336912358545,All
+2,linear,pre-storm SST (3 d),0.010168731240090767,32.11607227157094,All
+2,linear,pre-storm SST (5 d),0.005324420643994854,32.194565618412106,All
+2,linear,pre-storm SST (7 d),0.006069509931532102,32.18250524399116,All
+2,linear,in-storm SST + |lat| + year,0.030938030326083554,31.777345592799136,All
+2,linear,pre-storm SST (5 d) + |lat| + year,0.02470137014801388,31.879437443733263,All
+3,linear,in-storm SST,0.0075260599920145,32.15891575943499,All
+3,linear,pre-storm SST (3 d),0.008307693690545404,32.146249712331915,All
+3,linear,pre-storm SST (5 d),0.003953563604613741,32.21674317656602,All
+3,linear,pre-storm SST (7 d),0.0033384741127181483,32.22668905917509,All
+3,linear,in-storm SST + |lat| + year,0.030043109402049017,31.792015268106855,All
+3,linear,pre-storm SST (5 d) + |lat| + year,0.024394714396187345,31.884448854715142,All
+4,linear,in-storm SST,0.009814476476559642,32.12181883371982,All
+4,linear,pre-storm SST (3 d),0.01060475337931055,32.10899790372787,All
+4,linear,pre-storm SST (5 d),0.006465820027667268,32.17608853602998,All
+4,linear,pre-storm SST (7 d),0.006435444129340606,32.17658040140475,All
+4,linear,in-storm SST + |lat| + year,0.0331601527214338,31.740890918001174,All
+4,linear,pre-storm SST (5 d) + |lat| + year,0.027850945395679116,31.827920976312424,All
+5,linear,in-storm SST,0.009321861394796294,32.12980810667009,All
+5,linear,pre-storm SST (3 d),0.010013195246833195,32.11859543341903,All
+5,linear,pre-storm SST (5 d),0.006212889359189067,32.180183916871286,All
+5,linear,pre-storm SST (7 d),0.005928066053060732,32.18479507032757,All
+5,linear,in-storm SST + |lat| + year,0.03376887778401905,31.73089726805156,All
+5,linear,pre-storm SST (5 d) + |lat| + year,0.028175276565426843,31.82261127204685,All
+6,linear,in-storm SST,0.00827370884591605,32.146800526296765,All
+6,linear,pre-storm SST (3 d),0.008954839819820037,32.13575920235212,All
+6,linear,pre-storm SST (5 d),0.005004346858925701,32.19974509996796,All
+6,linear,pre-storm SST (7 d),0.004961896435042412,32.200431976460926,All
+6,linear,in-storm SST + |lat| + year,0.03119926247014959,31.773062160002983,All
+6,linear,pre-storm SST (5 d) + |lat| + year,0.025436462258213055,31.86742125732662,All
+7,linear,in-storm SST,0.008842844941664318,32.137574931295475,All
+7,linear,pre-storm SST (3 d),0.009691130135093373,32.12381946156129,All
+7,linear,pre-storm SST (5 d),0.005377052877197808,32.19371383601362,All
+7,linear,pre-storm SST (7 d),0.005005718091968259,32.19972291224809,All
+7,linear,in-storm SST + |lat| + year,0.03334562825278864,31.737846235370505,All
+7,linear,pre-storm SST (5 d) + |lat| + year,0.02746514634081898,31.83423583294919,All
+8,linear,in-storm SST,0.009216646345851398,32.13151423575882,All
+8,linear,pre-storm SST (3 d),0.010182081733621007,32.11585568573739,All
+8,linear,pre-storm SST (5 d),0.005818389662506918,32.18657050260499,All
+8,linear,pre-storm SST (7 d),0.005781668197279433,32.1871649247424,All
+8,linear,in-storm SST + |lat| + year,0.03185470902235521,31.762312236496978,All
+8,linear,pre-storm SST (5 d) + |lat| + year,0.026049434109697733,31.85739784480829,All
+9,linear,in-storm SST,0.008825274100678904,32.13785979112485,All
+9,linear,pre-storm SST (3 d),0.00970382205947995,32.12361360942447,All
+9,linear,pre-storm SST (5 d),0.005383626375756512,32.193607451135925,All
+9,linear,pre-storm SST (7 d),0.005501541701806056,32.191699060957795,All
+9,linear,in-storm SST + |lat| + year,0.03227657465034017,31.755391329104086,All
+9,linear,pre-storm SST (5 d) + |lat| + year,0.026709890490156374,31.8465944269519,All
+0,svr,in-storm SST,-0.06222580157382951,33.26980574729383,All
+0,svr,pre-storm SST (3 d),-0.05123313469045643,33.09720825823865,All
+0,svr,pre-storm SST (5 d),-0.06516611440747022,33.315820462144394,All
+0,svr,pre-storm SST (7 d),-0.05827223197051001,33.2078334657962,All
+0,svr,in-storm SST + |lat| + year,0.028542313830747457,31.816601347122972,All
+0,svr,pre-storm SST (5 d) + |lat| + year,0.025435313345289146,31.867440041572042,All
+1,svr,in-storm SST,-0.063915823171524,33.296261677623754,All
+1,svr,pre-storm SST (3 d),-0.0555919153034059,33.16575358489126,All
+1,svr,pre-storm SST (5 d),-0.06058669072256806,33.24412667176695,All
+1,svr,pre-storm SST (7 d),-0.05395198866865436,33.13998105735582,All
+1,svr,in-storm SST + |lat| + year,0.018702128239238447,31.97733527989089,All
+1,svr,pre-storm SST (5 d) + |lat| + year,0.010844443237625567,32.10510832200643,All
+2,svr,in-storm SST,-0.06107963099988911,33.25185138935636,All
+2,svr,pre-storm SST (3 d),-0.05589672134005608,33.17054160576373,All
+2,svr,pre-storm SST (5 d),-0.0609908396688188,33.25046009984911,All
+2,svr,pre-storm SST (7 d),-0.05926488761977389,33.22340423109711,All
+2,svr,in-storm SST + |lat| + year,0.02135220734385168,31.934127319571648,All
+2,svr,pre-storm SST (5 d) + |lat| + year,0.01372293209630071,32.05836060553805,All
+0,linear,in-storm SST,0.005678796937617303,32.67216989535924,South Indian
+0,linear,pre-storm SST (3 d),0.007800936755108401,32.63728582235748,South Indian
+0,linear,pre-storm SST (5 d),0.0037088955016619796,32.70451814888333,South Indian
+0,linear,pre-storm SST (7 d),0.005121824445307066,32.681319329267,South Indian
+0,linear,in-storm SST + |lat| + year,0.05376786537983169,31.872305163173554,South Indian
+0,linear,pre-storm SST (5 d) + |lat| + year,0.05062961029092594,31.925114946061715,South Indian
+1,linear,in-storm SST,0.0012368348006358554,32.74506727393297,South Indian
+1,linear,pre-storm SST (3 d),0.004929779168431181,32.68447347935204,South Indian
+1,linear,pre-storm SST (5 d),-0.0008010202074664186,32.77845641856568,South Indian
+1,linear,pre-storm SST (7 d),0.004287231429842109,32.69502446604236,South Indian
+1,linear,in-storm SST + |lat| + year,0.049038345439451736,31.951859009447425,South Indian
+1,linear,pre-storm SST (5 d) + |lat| + year,0.043125709417555336,32.05103596750121,South Indian
+2,linear,in-storm SST,0.0063950182420515755,32.660400700705495,South Indian
+2,linear,pre-storm SST (3 d),0.010059319297062608,32.6001211700421,South Indian
+2,linear,pre-storm SST (5 d),0.005271821904822227,32.67885556044588,South Indian
+2,linear,pre-storm SST (7 d),0.007773841627841116,32.637731451369156,South Indian
+2,linear,in-storm SST + |lat| + year,0.05781795888788155,31.804021579668234,South Indian
+2,linear,pre-storm SST (5 d) + |lat| + year,0.05493267782094946,31.85268170685409,South Indian
+3,linear,in-storm SST,0.008654452286961822,32.62324507958506,South Indian
+3,linear,pre-storm SST (3 d),0.01164605240896377,32.57398403002452,South Indian
+3,linear,pre-storm SST (5 d),0.006361854126968991,32.66094575848462,South Indian
+3,linear,pre-storm SST (7 d),0.007755051558972381,32.638040484906085,South Indian
+3,linear,in-storm SST + |lat| + year,0.05838384732926494,31.794469162713163,South Indian
+3,linear,pre-storm SST (5 d) + |lat| + year,0.05414929661816603,31.86588056725443,South Indian
+4,linear,in-storm SST,0.010546442195082717,32.59209936638644,South Indian
+4,linear,pre-storm SST (3 d),0.013191837856517785,32.548501208916136,South Indian
+4,linear,pre-storm SST (5 d),0.00801179683315345,32.63381763408696,South Indian
+4,linear,pre-storm SST (7 d),0.009995255574799189,32.60117600664053,South Indian
+4,linear,in-storm SST + |lat| + year,0.05866233387689013,31.789767147620296,South Indian
+4,linear,pre-storm SST (5 d) + |lat| + year,0.053095241013192185,31.88363128487956,South Indian
+5,linear,in-storm SST,0.008618134395821486,32.62384264953181,South Indian
+5,linear,pre-storm SST (3 d),0.011605107986081387,32.57465874234172,South Indian
+5,linear,pre-storm SST (5 d),0.0054821206061833605,32.67540100657832,South Indian
+5,linear,pre-storm SST (7 d),0.008023682153206813,32.63362213552776,South Indian
+5,linear,in-storm SST + |lat| + year,0.05971141916891387,31.772047961715142,South Indian
+5,linear,pre-storm SST (5 d) + |lat| + year,0.05504306709754769,31.850821364689715,South Indian
+6,linear,in-storm SST,0.005088039237748587,32.68187423931034,South Indian
+6,linear,pre-storm SST (3 d),0.00830868408157226,32.62893386162324,South Indian
+6,linear,pre-storm SST (5 d),0.004574488892510331,32.6903079616744,South Indian
+6,linear,pre-storm SST (7 d),0.007872359927794448,32.63611110826063,South Indian
+6,linear,in-storm SST + |lat| + year,0.04613571466374167,32.000585362099365,South Indian
+6,linear,pre-storm SST (5 d) + |lat| + year,0.0438102296265066,32.039569724132924,South Indian
+7,linear,in-storm SST,0.0051547976577409615,32.68077774687014,South Indian
+7,linear,pre-storm SST (3 d),0.007608012122719998,32.64045868884945,South Indian
+7,linear,pre-storm SST (5 d),0.0018572182576651608,32.73489586677636,South Indian
+7,linear,pre-storm SST (7 d),0.005065220680218974,32.682249020688474,South Indian
+7,linear,in-storm SST + |lat| + year,0.055832041789508624,31.837521954608526,South Indian
+7,linear,pre-storm SST (5 d) + |lat| + year,0.051927911811170735,31.903278049732613,South Indian
+8,linear,in-storm SST,0.007616079078117122,32.64032602470932,South Indian
+8,linear,pre-storm SST (3 d),0.01137450050379063,32.578458601075994,South Indian
+8,linear,pre-storm SST (5 d),0.0067950593344153765,32.6538252416586,South Indian
+8,linear,pre-storm SST (7 d),0.009476114605422414,32.609722626265714,South Indian
+8,linear,in-storm SST + |lat| + year,0.0539681361854385,31.868932084950757,South Indian
+8,linear,pre-storm SST (5 d) + |lat| + year,0.050959436552036386,31.91956881984964,South Indian
+9,linear,in-storm SST,0.009683744769870883,32.60630467894287,South Indian
+9,linear,pre-storm SST (3 d),0.01293724461056489,32.55269964103283,South Indian
+9,linear,pre-storm SST (5 d),0.005950154929620921,32.667711346470504,South Indian
+9,linear,pre-storm SST (7 d),0.007954621197089229,32.63475808498619,South Indian
+9,linear,in-storm SST + |lat| + year,0.05697160192995965,31.81830306218443,South Indian
+9,linear,pre-storm SST (5 d) + |lat| + year,0.05107314823188869,31.917656500892882,South Indian
+0,svr,in-storm SST,-0.07969850821084723,34.04598309484056,South Indian
+0,svr,pre-storm SST (3 d),-0.07761745481680404,34.01315648557323,South Indian
+0,svr,pre-storm SST (5 d),-0.08061004326523546,34.060351716935685,South Indian
+0,svr,pre-storm SST (7 d),-0.08677988558906158,34.157448671931455,South Indian
+0,svr,in-storm SST + |lat| + year,0.0005017429937411721,32.757115276967205,South Indian
+0,svr,pre-storm SST (5 d) + |lat| + year,0.002251866126364077,32.728423829741025,South Indian
+1,svr,in-storm SST,-0.08351967953371564,34.10617611674484,South Indian
+1,svr,pre-storm SST (3 d),-0.08229856442035932,34.08695205067133,South Indian
+1,svr,pre-storm SST (5 d),-0.08790087046147033,34.175060386621894,South Indian
+1,svr,pre-storm SST (7 d),-0.0830130783131875,34.09820198814225,South Indian
+1,svr,in-storm SST + |lat| + year,-0.044538321372992185,33.487044354288294,South Indian
+1,svr,pre-storm SST (5 d) + |lat| + year,-0.051729087134161356,33.60211169336942,South Indian
+2,svr,in-storm SST,-0.078595361553498,34.028585964805295,South Indian
+2,svr,pre-storm SST (3 d),-0.08336830778534732,34.10379365340265,South Indian
+2,svr,pre-storm SST (5 d),-0.08319161483125703,34.10101244514551,South Indian
+2,svr,pre-storm SST (7 d),-0.08365688592527842,34.108335485563174,South Indian
+2,svr,in-storm SST + |lat| + year,0.008949692447454805,32.61838682941992,South Indian
+2,svr,pre-storm SST (5 d) + |lat| + year,-0.0017754603639601463,32.794410075939275,South Indian
+0,linear,in-storm SST,0.00292829335343181,31.702297504430653,North Indian
+0,linear,pre-storm SST (3 d),0.004083229134982935,31.68393135963232,North Indian
+0,linear,pre-storm SST (5 d),0.0002041324681939516,31.745575861375407,North Indian
+0,linear,pre-storm SST (7 d),0.004140429908308985,31.683021458598066,North Indian
+0,linear,in-storm SST + |lat| + year,0.05168810246162514,30.917412509843167,North Indian
+0,linear,pre-storm SST (5 d) + |lat| + year,0.04573039044336058,31.014378837105028,North Indian
+1,linear,in-storm SST,0.0018007258053909236,31.720218172071352,North Indian
+1,linear,pre-storm SST (3 d),0.0037631024845448113,31.689023178631444,North Indian
+1,linear,pre-storm SST (5 d),6.413612876998709e-05,31.747798369485196,North Indian
+1,linear,pre-storm SST (7 d),0.003358369029589081,31.695459552094256,North Indian
+1,linear,in-storm SST + |lat| + year,0.042306809339364815,31.069963326258087,North Indian
+1,linear,pre-storm SST (5 d) + |lat| + year,0.03885075338445476,31.125974390811965,North Indian
+2,linear,in-storm SST,0.003492928758216274,31.693319827910198,North Indian
+2,linear,pre-storm SST (3 d),0.0033813765414153485,31.69509370450849,North Indian
+2,linear,pre-storm SST (5 d),0.0007084456621047064,31.737568360707535,North Indian
+2,linear,pre-storm SST (7 d),0.004570703374162877,31.676176198138034,North Indian
+2,linear,in-storm SST + |lat| + year,0.04831262431879246,30.97238827683498,North Indian
+2,linear,pre-storm SST (5 d) + |lat| + year,0.043099396813321644,31.05710390470642,North Indian
+3,linear,in-storm SST,0.005730145388631369,31.65772315963631,North Indian
+3,linear,pre-storm SST (3 d),0.004435023530921178,31.67833490101848,North Indian
+3,linear,pre-storm SST (5 d),6.475011424011967e-05,31.747788622515113,North Indian
+3,linear,pre-storm SST (7 d),0.003871327069097097,31.687301888985182,North Indian
+3,linear,in-storm SST + |lat| + year,0.046556426376067606,31.00095258021741,North Indian
+3,linear,pre-storm SST (5 d) + |lat| + year,0.03851022349023747,31.131487783320818,North Indian
+4,linear,in-storm SST,0.0035829274878396156,31.691888617330065,North Indian
+4,linear,pre-storm SST (3 d),0.004098937516804457,31.68368148671697,North Indian
+4,linear,pre-storm SST (5 d),0.001013694613303806,31.73272062665383,North Indian
+4,linear,pre-storm SST (7 d),0.005097448031686436,31.667794154064037,North Indian
+4,linear,in-storm SST + |lat| + year,0.047476122141208776,30.985997146841008,North Indian
+4,linear,pre-storm SST (5 d) + |lat| + year,0.04286900728454568,31.06084243349243,North Indian
+5,linear,in-storm SST,-0.006014403247287969,31.844148475117112,North Indian
+5,linear,pre-storm SST (3 d),-0.005080914537183734,31.829370827812728,North Indian
+5,linear,pre-storm SST (5 d),-0.00875822270730775,31.887545020131416,North Indian
+5,linear,pre-storm SST (7 d),-0.007101865814677533,31.86135497144655,North Indian
+5,linear,in-storm SST + |lat| + year,0.04117901048626604,31.088252251806793,North Indian
+5,linear,pre-storm SST (5 d) + |lat| + year,0.036142929688123715,31.169788799551483,North Indian
+6,linear,in-storm SST,-0.0010566010354058353,31.76558499686937,North Indian
+6,linear,pre-storm SST (3 d),-0.004869194742942895,31.826018230688813,North Indian
+6,linear,pre-storm SST (5 d),-0.008077706983481203,31.87678741921789,North Indian
+6,linear,pre-storm SST (7 d),-0.004009345436355671,31.812398828073853,North Indian
+6,linear,in-storm SST + |lat| + year,0.04948575349208084,30.95329281683562,North Indian
+6,linear,pre-storm SST (5 d) + |lat| + year,0.04154142996236754,31.082376257692545,North Indian
+7,linear,in-storm SST,0.0003168103277255696,31.743786934033878,North Indian
+7,linear,pre-storm SST (3 d),6.1369003674371925e-06,31.748719089090976,North Indian
+7,linear,pre-storm SST (5 d),-0.005127658841471927,31.830110979413966,North Indian
+7,linear,pre-storm SST (7 d),-0.002784182461515128,31.7929830374008,North Indian
+7,linear,in-storm SST + |lat| + year,0.05108086593181704,30.927309663857585,North Indian
+7,linear,pre-storm SST (5 d) + |lat| + year,0.04484038910486121,31.028838275738035,North Indian
+8,linear,in-storm SST,-0.0007417464051719946,31.760589111492525,North Indian
+8,linear,pre-storm SST (3 d),-0.001606086220329539,31.774301948407803,North Indian
+8,linear,pre-storm SST (5 d),-0.004239480701978993,31.816044578685553,North Indian
+8,linear,pre-storm SST (7 d),0.00011885640617426141,31.746929677719866,North Indian
+8,linear,in-storm SST + |lat| + year,0.04060913981646941,31.097489456515607,North Indian
+8,linear,pre-storm SST (5 d) + |lat| + year,0.03722252931234493,31.152327538157916,North Indian
+9,linear,in-storm SST,0.005486393957073954,31.661603465580484,North Indian
+9,linear,pre-storm SST (3 d),0.004600244491907768,31.67570617148895,North Indian
+9,linear,pre-storm SST (5 d),0.0008318321085656333,31.735608919216045,North Indian
+9,linear,pre-storm SST (7 d),0.0032540644200399482,31.69711807002942,North Indian
+9,linear,in-storm SST + |lat| + year,0.04646769077579449,31.002395153333453,North Indian
+9,linear,pre-storm SST (5 d) + |lat| + year,0.0410109844074078,31.090976122242957,North Indian
+0,svr,in-storm SST,-0.09104040865656526,33.1625531278087,North Indian
+0,svr,pre-storm SST (3 d),-0.09856304049977749,33.276683243515464,North Indian
+0,svr,pre-storm SST (5 d),-0.09138055034896797,33.167722087562595,North Indian
+0,svr,pre-storm SST (7 d),-0.08559072360191333,33.07962690780701,North Indian
+0,svr,in-storm SST + |lat| + year,0.004651258011740267,31.674894482536914,North Indian
+0,svr,pre-storm SST (5 d) + |lat| + year,0.011953042175142259,31.558498608342923,North Indian
+1,svr,in-storm SST,-0.07574016627048885,32.92920404719771,North Indian
+1,svr,pre-storm SST (3 d),-0.07786928699124451,32.96177492087648,North Indian
+1,svr,pre-storm SST (5 d),-0.08095603560795328,33.00893832724581,North Indian
+1,svr,pre-storm SST (7 d),-0.07944577203581948,32.98587095888889,North Indian
+1,svr,in-storm SST + |lat| + year,-0.009120767611258795,31.893274652938896,North Indian
+1,svr,pre-storm SST (5 d) + |lat| + year,-0.00011073338937617194,31.75057428727281,North Indian
+2,svr,in-storm SST,-0.08185713033097253,33.022693735878306,North Indian
+2,svr,pre-storm SST (3 d),-0.08894103434942036,33.13063215833368,North Indian
+2,svr,pre-storm SST (5 d),-0.08886846504766388,33.12952819272658,North Indian
+2,svr,pre-storm SST (7 d),-0.08930984302739509,33.13624211784852,North Indian
+2,svr,in-storm SST + |lat| + year,-0.02254639436147232,32.104732205922815,North Indian
+2,svr,pre-storm SST (5 d) + |lat| + year,-0.0289784668618438,32.2055473129529,North Indian
+0,linear,in-storm SST,0.00590618652743069,31.589903423215272,Northwest Pacific
+0,linear,pre-storm SST (3 d),0.00037599650726261036,31.677649607854914,Northwest Pacific
+0,linear,pre-storm SST (5 d),-0.00995313734053882,31.840891873315407,Northwest Pacific
+0,linear,pre-storm SST (7 d),-0.014816676608357948,31.9174664361221,Northwest Pacific
+0,linear,in-storm SST + |lat| + year,-0.010925389684342202,31.85621433420535,Northwest Pacific
+0,linear,pre-storm SST (5 d) + |lat| + year,-0.020403901088337006,32.005209016446315,Northwest Pacific
+1,linear,in-storm SST,0.014607128623884469,31.45135210893664,Northwest Pacific
+1,linear,pre-storm SST (3 d),0.008748803827063667,31.54470532863947,Northwest Pacific
+1,linear,pre-storm SST (5 d),0.004244104532224902,31.61630087222778,Northwest Pacific
+1,linear,pre-storm SST (7 d),-0.000398135074679562,31.689913180471564,Northwest Pacific
+1,linear,in-storm SST + |lat| + year,0.006632836579745782,31.578355719668266,Northwest Pacific
+1,linear,pre-storm SST (5 d) + |lat| + year,-0.0001578200712872846,31.686106686470463,Northwest Pacific
+2,linear,in-storm SST,0.01726768756886965,31.408864113676703,Northwest Pacific
+2,linear,pre-storm SST (3 d),0.01449396810910164,31.45315796177258,Northwest Pacific
+2,linear,pre-storm SST (5 d),0.005042119783134069,31.603629419611806,Northwest Pacific
+2,linear,pre-storm SST (7 d),-0.000981767418982038,31.699155781454472,Northwest Pacific
+2,linear,in-storm SST + |lat| + year,0.018013159148519087,31.39694893733376,Northwest Pacific
+2,linear,pre-storm SST (5 d) + |lat| + year,0.0066113599631904,31.57869708014232,Northwest Pacific
+3,linear,in-storm SST,0.004514037054058395,31.6120152605048,Northwest Pacific
+3,linear,pre-storm SST (3 d),0.0006711457992292225,31.672972686299282,Northwest Pacific
+3,linear,pre-storm SST (5 d),-0.00854930827963929,31.81875484963313,Northwest Pacific
+3,linear,pre-storm SST (7 d),-0.01282311414020132,31.886100799016813,Northwest Pacific
+3,linear,in-storm SST + |lat| + year,-0.004361354316411825,31.752623178313144,Northwest Pacific
+3,linear,pre-storm SST (5 d) + |lat| + year,-0.018366640400318213,31.97324347250192,Northwest Pacific
+4,linear,in-storm SST,0.005100041163640268,31.60270950504902,Northwest Pacific
+4,linear,pre-storm SST (3 d),0.001649852393706741,31.65745920415688,Northwest Pacific
+4,linear,pre-storm SST (5 d),-0.0029969150007145284,31.731047650986202,Northwest Pacific
+4,linear,pre-storm SST (7 d),-0.007138370260321603,31.796490195294,Northwest Pacific
+4,linear,in-storm SST + |lat| + year,-0.004324501958386406,31.752040634108937,Northwest Pacific
+4,linear,pre-storm SST (5 d) + |lat| + year,-0.012684874237018473,31.883924662905113,Northwest Pacific
+5,linear,in-storm SST,0.014839080953405914,31.44765021299384,Northwest Pacific
+5,linear,pre-storm SST (3 d),0.012494498955943234,31.485049066745393,Northwest Pacific
+5,linear,pre-storm SST (5 d),0.002492061420898084,31.644103257137765,Northwest Pacific
+5,linear,pre-storm SST (7 d),-0.003845925686152718,31.74447456163935,Northwest Pacific
+5,linear,in-storm SST + |lat| + year,0.0050793329401085385,31.603038398703827,Northwest Pacific
+5,linear,pre-storm SST (5 d) + |lat| + year,-0.00329642269892938,31.735784945551433,Northwest Pacific
+6,linear,in-storm SST,0.014890867124534357,31.44682366031279,Northwest Pacific
+6,linear,pre-storm SST (3 d),0.010995323748159036,31.50893941662611,Northwest Pacific
+6,linear,pre-storm SST (5 d),0.0025578761225654167,31.64305931478463,Northwest Pacific
+6,linear,pre-storm SST (7 d),-0.0032058828578680476,31.734352957114424,Northwest Pacific
+6,linear,in-storm SST + |lat| + year,-0.002346832070173388,31.7207628955441,Northwest Pacific
+6,linear,pre-storm SST (5 d) + |lat| + year,-0.01094368356436326,31.856502570672866,Northwest Pacific
+7,linear,in-storm SST,0.008547392407592058,31.54790993570363,Northwest Pacific
+7,linear,pre-storm SST (3 d),0.0007713336274218774,31.671384957760257,Northwest Pacific
+7,linear,pre-storm SST (5 d),-0.0021820771724603283,31.71815583097764,Northwest Pacific
+7,linear,pre-storm SST (7 d),-0.005241709334116829,31.76653622771027,Northwest Pacific
+7,linear,in-storm SST + |lat| + year,-0.002210385362769518,31.718603792117403,Northwest Pacific
+7,linear,pre-storm SST (5 d) + |lat| + year,-0.008062188077706534,31.81106983604525,Northwest Pacific
+8,linear,in-storm SST,0.0007306463004126407,31.672029760557884,Northwest Pacific
+8,linear,pre-storm SST (3 d),-0.0006506431364552423,31.693912315115806,Northwest Pacific
+8,linear,pre-storm SST (5 d),-0.007467292569035333,31.801681994898292,Northwest Pacific
+8,linear,pre-storm SST (7 d),-0.013836545403518086,31.902049433858345,Northwest Pacific
+8,linear,in-storm SST + |lat| + year,-0.006512368777087163,31.786606874104244,Northwest Pacific
+8,linear,pre-storm SST (5 d) + |lat| + year,-0.013059178943812144,31.889816525616734,Northwest Pacific
+9,linear,in-storm SST,0.010477431598569953,31.51718816259097,Northwest Pacific
+9,linear,pre-storm SST (3 d),0.0065284243205521175,31.580015267591445,Northwest Pacific
+9,linear,pre-storm SST (5 d),-0.0034942288136710076,31.738913244822328,Northwest Pacific
+9,linear,pre-storm SST (7 d),-0.005633179991371584,31.772721036912117,Northwest Pacific
+9,linear,in-storm SST + |lat| + year,0.001758152769332888,31.65574206728,Northwest Pacific
+9,linear,pre-storm SST (5 d) + |lat| + year,-0.007634933384278675,31.804327757284526,Northwest Pacific
+0,svr,in-storm SST,-0.06124935048345059,32.63948753445853,Northwest Pacific
+0,svr,pre-storm SST (3 d),-0.05936955563607316,32.61056750055075,Northwest Pacific
+0,svr,pre-storm SST (5 d),-0.04966562248220585,32.460865829415845,Northwest Pacific
+0,svr,pre-storm SST (7 d),-0.05979873847521677,32.617172598185356,Northwest Pacific
+0,svr,in-storm SST + |lat| + year,-0.06488244823200784,32.695309068160704,Northwest Pacific
+0,svr,pre-storm SST (5 d) + |lat| + year,-0.05802522618909145,32.58986968896284,Northwest Pacific
+1,svr,in-storm SST,-0.0660205298446892,32.71277578174706,Northwest Pacific
+1,svr,pre-storm SST (3 d),-0.07010097883379318,32.775323977892285,Northwest Pacific
+1,svr,pre-storm SST (5 d),-0.034373390075566945,32.22354246021991,Northwest Pacific
+1,svr,pre-storm SST (7 d),-0.044415458596044344,32.37958351338348,Northwest Pacific
+1,svr,in-storm SST + |lat| + year,-0.05734053473541412,32.579322862693814,Northwest Pacific
+1,svr,pre-storm SST (5 d) + |lat| + year,-0.048144300862574596,32.43733389589807,Northwest Pacific
+2,svr,in-storm SST,-0.04763674833722398,32.429479231091996,Northwest Pacific
+2,svr,pre-storm SST (3 d),-0.05849454025404732,32.59709692140904,Northwest Pacific
+2,svr,pre-storm SST (5 d),-0.033184720126489875,32.205021988081235,Northwest Pacific
+2,svr,pre-storm SST (7 d),-0.04392046415086326,32.371909549275436,Northwest Pacific
+2,svr,in-storm SST + |lat| + year,-0.045952835908675826,32.40340608861776,Northwest Pacific
+2,svr,pre-storm SST (5 d) + |lat| + year,-0.03596965898871396,32.24839693251721,Northwest Pacific
+0,linear,in-storm SST,0.0022406562690829857,32.597791411730775,South Pacific
+0,linear,pre-storm SST (3 d),0.004359573894518465,32.56315944067759,South Pacific
+0,linear,pre-storm SST (5 d),0.0036729412994487287,32.57438591989402,South Pacific
+0,linear,pre-storm SST (7 d),0.0015585438729242007,32.608932153623655,South Pacific
+0,linear,in-storm SST + |lat| + year,0.0014303333964577059,32.611025752850956,South Pacific
+0,linear,pre-storm SST (5 d) + |lat| + year,-0.0004971304859027192,32.64248388432444,South Pacific
+1,linear,in-storm SST,-0.0036402152184735748,32.69371723490652,South Pacific
+1,linear,pre-storm SST (3 d),-0.001954825468643895,32.66625480003564,South Pacific
+1,linear,pre-storm SST (5 d),-0.0031118460101617895,32.68511025236346,South Pacific
+1,linear,pre-storm SST (7 d),-0.006184372600040344,32.735129144726315,South Pacific
+1,linear,in-storm SST + |lat| + year,-0.02000367053094365,32.959160552529234,South Pacific
+1,linear,pre-storm SST (5 d) + |lat| + year,-0.021309970609258766,32.98025889721125,South Pacific
+2,linear,in-storm SST,0.0017402675169490012,32.605964486565036,South Pacific
+2,linear,pre-storm SST (3 d),0.001479567066702825,32.61022181280918,South Pacific
+2,linear,pre-storm SST (5 d),-0.00044776572372717816,32.641678580500106,South Pacific
+2,linear,pre-storm SST (7 d),-0.004525124263611069,32.70812707588697,South Pacific
+2,linear,in-storm SST + |lat| + year,-0.005889790356998992,32.73033683531036,South Pacific
+2,linear,pre-storm SST (5 d) + |lat| + year,-0.004739508577408902,32.71161715051066,South Pacific
+3,linear,in-storm SST,-0.00889953806956667,32.77926688649909,South Pacific
+3,linear,pre-storm SST (3 d),-0.008779557868252352,32.77731774298957,South Pacific
+3,linear,pre-storm SST (5 d),-0.008662007700893204,32.77540796428375,South Pacific
+3,linear,pre-storm SST (7 d),-0.010010787074687721,32.79731422498935,South Pacific
+3,linear,in-storm SST + |lat| + year,-0.020578017277274263,32.96843861844872,South Pacific
+3,linear,pre-storm SST (5 d) + |lat| + year,-0.018191382341413043,32.92986749473696,South Pacific
+4,linear,in-storm SST,-0.016819999421051834,32.90768371131877,South Pacific
+4,linear,pre-storm SST (3 d),-0.0088949983715354,32.77919313874961,South Pacific
+4,linear,pre-storm SST (5 d),-0.011730686183399897,32.8252268369124,South Pacific
+4,linear,pre-storm SST (7 d),-0.020504886865364336,32.967257406112466,South Pacific
+4,linear,in-storm SST + |lat| + year,-0.014869627176327116,32.876108290065424,South Pacific
+4,linear,pre-storm SST (5 d) + |lat| + year,-0.009538256937049017,32.789641271063346,South Pacific
+5,linear,in-storm SST,-0.0009733261044646557,32.65025120227555,South Pacific
+5,linear,pre-storm SST (3 d),0.0019932316717393705,32.601832965190596,South Pacific
+5,linear,pre-storm SST (5 d),0.001177863961062675,32.61514803254405,South Pacific
+5,linear,pre-storm SST (7 d),-0.001238228592527424,32.65457127774224,South Pacific
+5,linear,in-storm SST + |lat| + year,-0.0005211246173888462,32.64287530141633,South Pacific
+5,linear,pre-storm SST (5 d) + |lat| + year,0.0022164262763472165,32.59818721832426,South Pacific
+6,linear,in-storm SST,-0.0021204603371998143,32.66895474572638,South Pacific
+6,linear,pre-storm SST (3 d),-0.0013693471275000313,32.65670936998476,South Pacific
+6,linear,pre-storm SST (5 d),0.0003818287696149003,32.62814215522725,South Pacific
+6,linear,pre-storm SST (7 d),-0.004113135365700682,32.70141904695886,South Pacific
+6,linear,in-storm SST + |lat| + year,-0.0011716594333146535,32.653485710179204,South Pacific
+6,linear,pre-storm SST (5 d) + |lat| + year,0.001196269347752077,32.61484753000448,South Pacific
+7,linear,in-storm SST,-0.006942088320563089,32.74745255915107,South Pacific
+7,linear,pre-storm SST (3 d),-0.005873110413531002,32.73006546242409,South Pacific
+7,linear,pre-storm SST (5 d),-0.010291739380585696,32.80187548338045,South Pacific
+7,linear,pre-storm SST (7 d),-0.013586160039449124,32.85531312947387,South Pacific
+7,linear,in-storm SST + |lat| + year,-0.02342905890448721,33.01445608903051,South Pacific
+7,linear,pre-storm SST (5 d) + |lat| + year,-0.022077355785820707,32.99264681579867,South Pacific
+8,linear,in-storm SST,-0.004028076187343244,32.70003393673239,South Pacific
+8,linear,pre-storm SST (3 d),-0.0016431305799138318,32.66117338499404,South Pacific
+8,linear,pre-storm SST (5 d),-0.004000591409931031,32.69958635995328,South Pacific
+8,linear,pre-storm SST (7 d),-0.0043590611573463,32.7054233915532,South Pacific
+8,linear,in-storm SST + |lat| + year,-0.0046026573409947424,32.7093893204812,South Pacific
+8,linear,pre-storm SST (5 d) + |lat| + year,-0.0094783597477901,32.78866853106658,South Pacific
+9,linear,in-storm SST,-0.005323658576582124,32.72112494550758,South Pacific
+9,linear,pre-storm SST (3 d),-0.002782860972978307,32.679750035533026,South Pacific
+9,linear,pre-storm SST (5 d),-0.002936368915778198,32.68225127953177,South Pacific
+9,linear,pre-storm SST (7 d),-0.007462748305207878,32.75591783479304,South Pacific
+9,linear,in-storm SST + |lat| + year,-0.018122195468091462,32.92874867104871,South Pacific
+9,linear,pre-storm SST (5 d) + |lat| + year,-0.014819990072153288,32.875304297748336,South Pacific
+0,svr,in-storm SST,-0.09730237312798073,34.18522430930835,South Pacific
+0,svr,pre-storm SST (3 d),-0.08459359487394669,33.986683905499206,South Pacific
+0,svr,pre-storm SST (5 d),-0.08670271004793983,34.01971333539742,South Pacific
+0,svr,pre-storm SST (7 d),-0.07875167844301045,33.895029553081265,South Pacific
+0,svr,in-storm SST + |lat| + year,-0.05946506349762681,33.59066446133778,South Pacific
+0,svr,pre-storm SST (5 d) + |lat| + year,-0.05460167899232338,33.51347823229284,South Pacific
+1,svr,in-storm SST,-0.0988979488264885,34.21006946617996,South Pacific
+1,svr,pre-storm SST (3 d),-0.09358719236616997,34.12730409786217,South Pacific
+1,svr,pre-storm SST (5 d),-0.0947031046389688,34.1447116569339,South Pacific
+1,svr,pre-storm SST (7 d),-0.0829760769942256,33.96133128449958,South Pacific
+1,svr,in-storm SST + |lat| + year,-0.0663274045409854,33.69927518524191,South Pacific
+1,svr,pre-storm SST (5 d) + |lat| + year,-0.05964511035736275,33.59351856051301,South Pacific
+2,svr,in-storm SST,-0.09364569263231748,34.12821688729849,South Pacific
+2,svr,pre-storm SST (3 d),-0.08508623386277248,33.99440166487613,South Pacific
+2,svr,pre-storm SST (5 d),-0.07153298838417643,33.78143139097976,South Pacific
+2,svr,pre-storm SST (7 d),-0.07816310238479574,33.88578158377371,South Pacific
+2,svr,in-storm SST + |lat| + year,-0.029712416422275956,33.115647375815946,South Pacific
+2,svr,pre-storm SST (5 d) + |lat| + year,-0.03827324427141243,33.25302095367975,South Pacific

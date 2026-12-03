@@ -34,6 +34,8 @@
 - [x] **Run H1 on the real data** (`python -m src.h1_prestorm_sst` or `notebooks/h1_colab.ipynb`)
 - [ ] Read `results/h1/summary.md`, look at the 4 figures, write down the verdict per basin
 - [ ] Discuss results as a group: supported? where not? why? (→ Discussion section)
+
+### TODO After the end of the project (additional work)
 - [ ] **H2:** quantile regression (τ = 0.5, 0.75, 0.9, 0.95) → does the SST slope grow with τ? (SST as a ceiling)
 - [ ] **H3:** robustness → one point per storm, `GroupKFold` by storm, block bootstrap over storms for CIs, per basin
 - [ ] Non-linear check: gradient boosting / SVR with tuned hyperparameters (report them!)

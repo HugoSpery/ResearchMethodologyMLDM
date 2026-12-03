@@ -40,30 +40,27 @@ Gaps we address: no reported metrics (R², CIs, p-values), SST sampled during st
 │   ├── stats_utils.py            storm-level bootstrap, paired tests, grouped CV
 │   └── h1_prestorm_sst.py        Hypothesis 1 experiment (all results + figures)
 ├── tests/               ← synthetic data generator + end-to-end tests
-├── notebooks/
-│   └── h1_colab.ipynb            run H1 on Google Colab (data on Drive)
 ├── results/h1/          ← generated: CSVs, summary.md, table_h1.tex
 ├── figures/h1/          ← generated: figures for the paper
 ├── paper/               ← LaTeX sources + PDF (venue template)
-└── tmp/                 ← scratch outputs (not versioned)
 ```
 
 ## Setup
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-# Needed by src/ (add them to requirements.txt if missing):
-pip install numpy pandas scipy scikit-learn matplotlib pytest
 ```
 
 ## Data
+
+The data takes A LONG TIME TO DOWNLOAD ! Be careful to have enough time to finish downloading the entire sets, otherwise you will have to restart from 0 if a zip was not fully downloaded.
 
 The data (~25 GB) is **not** in this repo. To regenerate it:
 
 ```bash
 cd cyclone_tutorial
-python cyclone_merge_script.py   # downloads SST + JTWC tracks, writes data/cyclone_merged/
+python3 cyclone_merge_script.py   # downloads SST + JTWC tracks, writes data/cyclone_merged/
 ```
 
 Our analysis only uses `cyclone_tutorial/data/cyclone_merged/*_SST.csv`. See **[DATA.md](DATA.md)** for the columns, pitfalls, and a quick-start loader.
@@ -73,10 +70,10 @@ Our analysis only uses `cyclone_tutorial/data/cyclone_merged/*_SST.csv`. See **[
 All commands are run from the **repository root**.
 
 ```bash
-python -m pytest tests -q            # 1. check the code on synthetic data (~40 s)
-python -m src.load_data              # 2. data audit: storm counts should match the paper
-python -m src.h1_prestorm_sst --fast # 3. quick H1 run (~30 s)
-python -m src.h1_prestorm_sst        # 4. full H1 run (~2-3 min) -> results/h1/, figures/h1/
+python3 -m pytest tests -q            # 1. check the code on synthetic data (~40 s)
+python3 -m src.load_data              # 2. data audit: storm counts should match the paper
+python3 -m src.h1_prestorm_sst --fast # 3. quick H1 run (~30 s)
+python3 -m src.h1_prestorm_sst        # 4. full H1 run (~2-3 min) -> results/h1/, figures/h1/
 ```
 
 Read `results/h1/summary.md` first: it contains every number for the paper, the
@@ -84,12 +81,6 @@ verdict per basin, and the list of figures. `results/h1/table_h1.tex` can be
 `\input{}` directly in the LaTeX paper.
 
 Useful options: `--data-dir PATH` (CSV folder), `--n-boot 5000`, `--no-svr`, `--seed 1`.
-
-### On Google Colab
-
-Upload the four `cyclone_merged/*_SST.csv` files to Google Drive (the big `.nc` is not needed),
-open `notebooks/h1_colab.ipynb` in Colab and run all cells. The data and output
-folders are set with the environment variables `CYCLONE_DATA_DIR` and `CYCLONE_OUTPUT_DIR`.
 
 ## Timeline
 
@@ -101,10 +92,10 @@ folders are set with the environment variables `CYCLONE_DATA_DIR` and `CYCLONE_O
 
 ## Team
 
+- Kostenko Oleg
+- Konstantinov Oleksandr
 - Hugo Retail
-- _…_
-- _…_
-- _…_
+- Hugo Spery
 
 ## Acknowledgements
 

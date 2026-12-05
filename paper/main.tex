@@ -1,0 +1,99 @@
+% Research Methodology — Cyclone-SST (H1) — report skeleton
+% put in paper/ -> cd paper && latexmk -pdf main.tex
+% put your name in \who{???} to claim a part (e.g. \who{HUGO R})
+% sharing: Overleaf, or git with one sentence per line + only edit your section
+% \notesfalse = hides all notes for the final PDF
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,graphicx,booktabs,xcolor}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+\graphicspath{{../figures/h1/}}
+
+\newif\ifnotes \notestrue
+\newcommand{\who}[1]{\ifnotes\colorbox{red!15}{\small\textsf{[WHO: #1]}}\fi}
+\newcommand{\note}[1]{\ifnotes{\color{gray}\small\itshape - #1\par}\fi}
+
+\begin{filecontents*}[overwrite]{refs.bib}
+@article{wu2026cyclone, author={Wu, Jingyang and Chandra, Rohitash}, title={Machine learning-based correlation analysis of decadal cyclone intensity with sea surface temperature: data and tutorial}, journal={Stochastic Environmental Research and Risk Assessment}, volume={40}, pages={130}, year={2026}}
+@article{lloyd2011, author={Lloyd, Ian D. and Vecchi, Gabriel A.}, title={Observational evidence for oceanic controls on hurricane intensity}, journal={Journal of Climate}, volume={24}, number={4}, pages={1138--1153}, year={2011}}
+@article{foltz2018, author={Foltz, Gregory R. and Balaguru, Karthik and Hagos, Samson}, title={Interbasin differences in the relationship between {SST} and tropical cyclone intensification}, journal={Monthly Weather Review}, volume={146}, number={3}, pages={853--870}, year={2018}}
+@article{emanuel1986, author={Emanuel, Kerry A.}, title={An air--sea interaction theory for tropical cyclones. {Part I}: Steady-state maintenance}, journal={Journal of the Atmospheric Sciences}, volume={43}, number={6}, pages={585--605}, year={1986}}
+\end{filecontents*}
+
+\title{Pre-storm SST and tropical cyclone intensity:\\ a re-analysis of the Cyclone-SST dataset}
+\author{Hugo Retail \and Hugo Spery \and Oleksandr Konstantinov \and Oleg Kostenko}
+\date{}
+
+\begin{document}
+\maketitle
+
+% --- before writing
+\ifnotes
+\noindent\textbf{Before writing}
+\note{choose venue $\rightarrow$ its template}
+\note{compare Springer version vs arXiv}
+\note{all numbers from results/h1/summary.md}
+\fi
+
+\begin{abstract}
+\who{???}
+\note{write it last, $\sim$5 lines}
+\end{abstract}
+
+\section{Introduction} \who{???}
+\note{TCs + SST, why it matters}
+\note{Wu \& Chandra dataset \citep{wu2026cyclone}}
+\note{problem: SST read under the storm}
+\note{research question + H1}
+\note{contributions}
+
+\section{Related work} \who{???}
+\note{SST \& max intensity \citep{emanuel1986}}
+\note{cold wake \citep{lloyd2011,foltz2018}}
+\note{ML for TCs}
+
+\section{Data} \who{???}
+\note{JTWC + OI-SST, 4 basins, 2030 storms}
+\note{cleaning: $\pm$999, SST from 1981, categories}
+\note{table: counts per basin}
+
+\section{Methods} \who{???}
+\note{one row per storm (LMI)}
+\note{in-storm vs pre-storm SST, lag 5 d}
+\note{$\Delta\rho$ + paired bootstrap}
+\note{robustness: controls, lags, CV}
+\note{pipeline tested on synthetic data}
+
+\section{Results} \who{???}
+\subsection{Baseline (paper's analysis)}
+\note{baseline\_record\_level.csv}
+\subsection{Lag profile}
+\note{fig: h1\_lag\_profile}
+\subsection{H1 test}
+\note{table\_h1.tex + fig: h1\_delta\_forest}
+\subsection{Robustness}
+\note{partial $\rho$, other lags, CV $R^2$}
+\subsection{Mechanism}
+\note{fig: h1\_mechanism}
+
+\section{Discussion} \who{???}
+\note{answer to the RQ}
+\note{vs literature}
+\note{limitations}
+
+\section{Conclusion \& future work} \who{???}
+\note{recap + H2 as future work}
+
+\section*{Data and code availability} \who{???}
+\note{repo URL + Zenodo}
+
+\section*{Author contributions} \who{everyone}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

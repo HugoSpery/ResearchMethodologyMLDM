@@ -1,47 +1,85 @@
-% Research Methodology — Cyclone-SST (H1) — report skeleton
-% put in paper/ -> cd paper && latexmk -pdf main.tex
-% put your name in \who{???} to claim a part (e.g. \who{HUGO R})
-% sharing: Overleaf, or git with one sentence per line + only edit your section
+% =====================================================================
+% Research Methodology — Cyclone-SST (H1) — REPORT NOTES
+% grey = notes to rewrite in your own words (facts + numbers are checked against results/h1/)
+% tables = final numbers, keep them; captions = notes too, rewrite them
 % \notesfalse = hides all notes for the final PDF
+%
+% VENUE = Stochastic Environmental Research and Risk Assessment (SERRA, Springer)
+%   - same journal as Wu & Chandra -> natural place for a re-analysis
+%   - article type: technical note / research note
+%   - final version: Overleaf -> "Springer Nature LaTeX Template" (sn-jnl) -> paste our sections in
+%   - Springer wants: Declarations (funding, competing interests, data + code availability, author contributions)
+% TARGET: <= 10 pages incl. figures + refs (budget written next to each section)
+% =====================================================================
 
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[margin=2.5cm]{geometry}
-\usepackage{amsmath,graphicx,booktabs,xcolor}
-\usepackage[numbers]{natbib}
+\usepackage{amsmath,amssymb,graphicx,booktabs,xcolor,adjustbox}
+\usepackage[numbers,sort&compress]{natbib}
 \usepackage{hyperref}
 \graphicspath{{../figures/h1/}}
 
 \newif\ifnotes \notestrue
 \newcommand{\who}[1]{\ifnotes\colorbox{red!15}{\small\textsf{[WHO: #1]}}\fi}
 \newcommand{\note}[1]{\ifnotes{\color{gray}\small\itshape - #1\par}\fi}
+\newcommand{\capnote}[1]{\ifnotes{\color{gray}\itshape #1}\fi}
+\newcommand{\chk}[1]{\ifnotes{\color{red}\small\textbf{CHECK:} #1\par}\fi}
+\newcommand{\budget}[1]{\ifnotes{\color{blue!60!black}\small[budget: #1]\par}\fi}
 
 \begin{filecontents*}[overwrite]{refs.bib}
-@article{wu2026cyclone, author={Wu, Jingyang and Chandra, Rohitash}, title={Machine learning-based correlation analysis of decadal cyclone intensity with sea surface temperature: data and tutorial}, journal={Stochastic Environmental Research and Risk Assessment}, volume={40}, pages={130}, year={2026}}
+@article{wu2026cyclone, author={Wu, Jingyang and Chandra, Rohitash}, title={Machine learning-based correlation analysis of decadal cyclone intensity with sea surface temperature: data and tutorial}, journal={Stochastic Environmental Research and Risk Assessment}, volume={40}, pages={130}, year={2026}, doi={10.1007/s00477-026-03251-w}}
 @article{lloyd2011, author={Lloyd, Ian D. and Vecchi, Gabriel A.}, title={Observational evidence for oceanic controls on hurricane intensity}, journal={Journal of Climate}, volume={24}, number={4}, pages={1138--1153}, year={2011}}
 @article{foltz2018, author={Foltz, Gregory R. and Balaguru, Karthik and Hagos, Samson}, title={Interbasin differences in the relationship between {SST} and tropical cyclone intensification}, journal={Monthly Weather Review}, volume={146}, number={3}, pages={853--870}, year={2018}}
 @article{emanuel1986, author={Emanuel, Kerry A.}, title={An air--sea interaction theory for tropical cyclones. {Part I}: Steady-state maintenance}, journal={Journal of the Atmospheric Sciences}, volume={43}, number={6}, pages={585--605}, year={1986}}
+@article{demaria1994, author={DeMaria, Mark and Kaplan, John}, title={Sea surface temperature and the maximum intensity of {Atlantic} tropical cyclones}, journal={Journal of Climate}, volume={7}, number={9}, pages={1324--1334}, year={1994}}
+@article{michaels2006, author={Michaels, Patrick J. and Knappenberger, Paul C. and Davis, Robert E.}, title={Sea-surface temperatures and tropical cyclones in the {Atlantic} basin}, journal={Geophysical Research Letters}, volume={33}, pages={L09708}, year={2006}}
+@article{price1981, author={Price, James F.}, title={Upper ocean response to a hurricane}, journal={Journal of Physical Oceanography}, volume={11}, number={2}, pages={153--175}, year={1981}}
+@article{schade1999, author={Schade, Lars R. and Emanuel, Kerry A.}, title={The ocean's effect on the intensity of tropical cyclones: Results from a simple coupled atmosphere--ocean model}, journal={Journal of the Atmospheric Sciences}, volume={56}, number={4}, pages={642--651}, year={1999}}
+@article{huang2021oisst, author={Huang, Boyin and Liu, Chunying and Banzon, Viva and Freeman, Eric and Graham, Garrett and Hankins, Bill and Smith, Tom and Zhang, Huai-Min}, title={Improvements of the Daily Optimum Interpolation Sea Surface Temperature ({DOISST}) Version 2.1}, journal={Journal of Climate}, volume={34}, number={8}, pages={2923--2939}, year={2021}}
+@techreport{chu2002jtwc, author={Chu, Jan-Hwa and Sampson, Charles R. and Levine, Andrew S. and Fukada, Edward}, title={The {Joint Typhoon Warning Center} tropical cyclone best-tracks, 1945--2000}, institution={Naval Research Laboratory}, number={NRL/MR/7540-02-16}, year={2002}}
+@misc{sutar2025ri, author={Sutar, Vamshika and Singh, Amandeep and Chandra, Rohitash}, title={Spatiotemporal deep learning models for detection of rapid intensification in cyclones}, year={2025}, eprint={2506.08397}, archivePrefix={arXiv}}
+@book{efron1993, author={Efron, Bradley and Tibshirani, Robert J.}, title={An Introduction to the Bootstrap}, publisher={Chapman \& Hall}, year={1993}}
+@article{field2007, author={Field, Christopher A. and Welsh, Alan H.}, title={Bootstrapping clustered data}, journal={Journal of the Royal Statistical Society: Series B}, volume={69}, number={3}, pages={369--390}, year={2007}}
+@article{holm1979, author={Holm, Sture}, title={A simple sequentially rejective multiple test procedure}, journal={Scandinavian Journal of Statistics}, volume={6}, number={2}, pages={65--70}, year={1979}}
+@article{smola2004, author={Smola, Alex J. and Sch{\"o}lkopf, Bernhard}, title={A tutorial on support vector regression}, journal={Statistics and Computing}, volume={14}, pages={199--222}, year={2004}}
+@article{pedregosa2011, author={Pedregosa, Fabian and others}, title={Scikit-learn: Machine learning in {Python}}, journal={Journal of Machine Learning Research}, volume={12}, pages={2825--2830}, year={2011}}
 \end{filecontents*}
 
-\title{Pre-storm SST and tropical cyclone intensity:\\ a re-analysis of the Cyclone-SST dataset}
+\title{Does storm-induced ocean cooling bias the SST--intensity relationship?\\
+A storm-level re-analysis of the open Cyclone-SST dataset}
 \author{Hugo Retail \and Hugo Spery \and Oleksandr Konstantinov \and Oleg Kostenko}
 \date{}
 
 \begin{document}
+\sloppy
 \maketitle
 
-% --- before writing
+% =====================================================================
 \ifnotes
-\noindent\textbf{Before writing}
-\note{choose venue $\rightarrow$ its template}
-\note{compare Springer version vs arXiv}
-\note{all numbers from results/h1/summary.md}
+\noindent\textbf{THE STORY IN 6 LINES (everyone reads this first)}
+\note{we expected: SST measured \emph{before} the storm $>$ SST measured \emph{under} it (H1), because the storm cools the water}
+\note{result: H1 NOT supported, anywhere. Pooled $\Delta\rho = -0.012$ [$-0.036$, $+0.012$]}
+\note{why: in this dataset the cold wake shows up only AFTER the storm passes (days +1 to +6), not on day 0 $\rightarrow$ the in-storm SST is not contaminated}
+\note{side findings: (1) SST at peak intensity explains only $\sim$1\% of peak intensity, (2) record-level analysis gives CIs 2.4--2.7$\times$ too narrow, (3) the cold wake grows with intensity and shrinks with storm speed $\rightarrow$ data behave physically}
+\note{tone: null result reported honestly = good research. Don't oversell, don't apologise}
+\note{all numbers below come from results/h1/ (summary.md, h1\_tests.csv, cv\_scores.csv, mechanism.csv, audit.json)}
+\medskip
 \fi
 
+% =====================================================================
 \begin{abstract}
-\who{???}
-\note{write it last, $\sim$5 lines}
+\budget{150--250 words (Springer); write it LAST | DON'T FORGET TO APPLY "Springer Nature LaTeX Template" on Overleaf.}
+In this time of climate change, prediction of natural disasters becomes more and more important. When it comes to tropical cyclones (TCs), they main energy source comes from the sea surface temperature (SST).
+Once the cyclone pass, they cool the ocean as if they left a cold wake behind them.
+Using the open Cyclone-SST dataset (Wu and Chandra) that reads the SST at the storm position during its passage, we wanted to test the hypothesis that SST measured five days before the storm has more association
+with intensity than in-storm SST. This in-storm SST could already be cooled by the storm itself, and therefore biased low for the strongest storms.
+We used four basins giving us 1,850 storms, one row per storm at its lifetime maximum intensity, Spearman correlations and a paired bootstrap, with the 5-day lag fixed before looking at the data.
+Because the difference between two correlations is $\Delta\rho = -0.012$ (95\% CI $[-0.036, 0.012]$), and no basin supports it, the overall hypothesis is not supported. 
+The cold wake appears in the data only after 1 to 6 days after the storm, so down to $\rho \approx -0.11$, which explains why the correlation between SST and intensity isn't satisfied. 
+An issue came from treating the 6-hourly records as independent: it gives confidence intervals about 2.5 times too narrow. Therefore, the association itself is seen as very weak because $\rho \approx 0.06$, cross-validated $R^2 \approx 0.01$.
+The usage of the in-storm SST from this dataset still holds, but just trusting SST alone to predict intensity is a very unreliable, and we recommend reporting storm-level statistics with confidence intervals.
 \end{abstract}
 
 \section{Introduction} \who{???}

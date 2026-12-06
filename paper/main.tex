@@ -110,36 +110,67 @@ In terms of contributions, we did:
 (3) We show that the storm-level association between SST and intensity is very weak. Treating records as independent also makes confidence intervals about 2.5 times too narrow.
 (4) All the code is opened and reproducible.
 
-% ==== TODO ====
-
-\section{Related work} \who{???}
+\section{Related work} \who{???} % TODO
 \note{SST \& max intensity \citep{emanuel1986}}
 \note{cold wake \citep{lloyd2011,foltz2018}}
 \note{ML for TCs}
 
-\section{Data} \who{???}
-\note{JTWC + OI-SST, 4 basins, 2030 storms}
-\note{cleaning: $\pm$999, SST from 1981, categories}
-\note{table: counts per basin}
+% =====================================================================
+\section{Data}\label{sec:data}
 
-\section{Methods} \who{???}
+By merging the files (one per basin) released by Wu and Chandra \citep{wu2026cyclone} we got further into cleaning steps.
+They combine Joint Typhoon Warning Center (JTWC) best tracks \citep{chu2002jtwc},  with storm centre position and the 1-minute maximum sustained wind (in knots) for every 6 hours,
+alongside with NOAA's daily Optimum Interpolation SST version~2.1 at 0.25$^\circ$ resolution \citep{huang2021oisst}.
+We use the position, wind speed, the -instorm SST (nearest grid cell at the time of the record) and the SST at the same location 1 to 15 days before and after.
+
+The four files contain 71,050 rows, and the cleaning steps are implemented in our loader.
+Some data of wind speed was outside the physical range ($-999$ and $999$) were treated as missing:
+2,497 values, of which 223 in the North Indian and 2,274 in the Northwest Pacific file.
+Also removing rows with same storm and time, 59,683 remained without invalid SST value found.
+% -
+With the standard Saffir--Simpson thresholds, we recomputed some categories (tropical depression below 34~kt, 
+tropical storm 34--63~kt, Category~1 64--82~kt, Category~2 83--95~kt, Category~3 96--112~kt, Category~4 113--136~kt,
+ Category~5 at least 137~kt) because the original code appears to assign every record below 82~kt to Category~1.
+
+ For the hypothesis test, the storms whose record at peak intensity has complete SST values were kept, i.e.\
+1,850 storms (180 dropped).
+At peak intensity, 72 are tropical depressions, 840 tropical storms, and 318, 145, 178, 244 and 53 reach Categories~1 to~5:
+it's about half of the storms never reach hurricane strength.
+
+\begin{table}[t]
+\centering
+\caption{Data per basin: rows in the released files, wind values masked as invalid, number of storms after cleaning compared with the original paper, and storms kept for the H1 analysis.}
+\label{tab:data}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrrrrr}
+\toprule
+Basin & Raw rows & Masked wind & Storms (ours) & Storms (paper) & Storms in H1 \\
+\midrule
+South Indian      & 24{,}104 & 0       & 673 & 670 & 634 \\
+North Indian      & 20{,}088 & 223     & 556 & 564 & 522 \\
+Northwest Pacific & 14{,}851 & 2{,}274 & 407 & 405 & 327 \\
+South Pacific     & 12{,}007 & 0       & 394 & 391 & 367 \\
+\midrule
+Total             & 71{,}050 & 2{,}497 & 2{,}030 & 2{,}030 & 1{,}850 \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+% === %
+
+\section{Methods} \who{???} % TODO
 \note{one row per storm (LMI)}
 \note{in-storm vs pre-storm SST, lag 5 d}
 \note{$\Delta\rho$ + paired bootstrap}
 \note{robustness: controls, lags, CV}
 \note{pipeline tested on synthetic data}
 
-\section{Results} \who{???}
-\subsection{Baseline (paper's analysis)}
-\note{baseline\_record\_level.csv}
-\subsection{Lag profile}
-\note{fig: h1\_lag\_profile}
-\subsection{H1 test}
-\note{table\_h1.tex + fig: h1\_delta\_forest}
-\subsection{Robustness}
-\note{partial $\rho$, other lags, CV $R^2$}
-\subsection{Mechanism}
-\note{fig: h1\_mechanism}
+% =====================================================================
+\section{Results}\label{sec:results}
+
+\subsection{Replication of the record-level analysis}
+
+In the original setting, in-storm SST and wind speed have an association noted as weak and negative with all the records pulled: 
+% TODO INCOMPLETE
 
 \section{Discussion} \who{???}
 \note{answer to the RQ}

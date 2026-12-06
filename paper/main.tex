@@ -82,12 +82,35 @@ An issue came from treating the 6-hourly records as independent: it gives confid
 The usage of the in-storm SST from this dataset still holds, but just trusting SST alone to predict intensity is a very unreliable, and we recommend reporting storm-level statistics with confidence intervals.
 \end{abstract}
 
-\section{Introduction} \who{???}
-\note{TCs + SST, why it matters}
-\note{Wu \& Chandra dataset \citep{wu2026cyclone}}
-\note{problem: SST read under the storm}
-\note{research question + H1}
-\note{contributions}
+\section{Introduction}
+Among natural hazards, tropical cyclones are pretty dangerous and among the most destructive ones. This is because of extreme winds, storm surge and flooding.
+Their own energy originates from the ocean itself: in order to form and sustain, the storm needs specific elements and they are provided by the warm surface water that supplies the heat and moisture fluxes.
+It is possible, in theory, that the maximum intensity a storm can reach is to the underlying SST \citep{emanuel1986}.
+Scientists showed that the ocean temperatures are rising, and quantifying how SST relates to cyclone intensity is a question of practical as well as scientific interest.
+
+Where does our data come from? Wu and Chandra \citep{wu2026cyclone} released an open dataset: it merges best-track records of 2,030 cyclones in four basins (South Indian, North Indian, Nortwest Pacific and South Pacific).
+They are daily satellite-based SST coming with a tutorial on how to reproduce each step.
+Every 6-hourly record, we can observe in the dataset the SST at the storm position, and 15 days before to 15 days after at the same location.
+Through the use of linear regression and support vector regression (SVR), the authors report a positive association between SST and high wind speeds, in particular for Category~5 storms.
+With the dataset we can easily reproduce the analysis, and base our hypothesis onto it.
+
+There are some problems we need to dig into such as the SST read under the storm. 
+A first one is that the intensity analysis uses the SST of the grid cell containing the storm centre \emph{during} its passage.
+Second,the results do not have a correlation coefficient, $R^2$, as well as a confidence interval or p-value is reported, and the SVR settings are not given.
+And third, it is considered that those 6-hourly records behave as independent observations, as if they were independent elements.
+It was required for us to check these also hold for the published version of the article.
+
+Knowing all that, we asked ourselves: \textbf{is the peack intensity of a tropical cyclone more strongly associated with the SST measured before the storm arrives than with the SST measured under it?}
+Our hypothesis (H1) was that the rank correlation between pre-storm SST and peak intensity is larger than the one obtained with in-storm SST.
+We therefore fixed the pre-storm lag at five days before looking at the results.
+
+In terms of contributions, we did:
+(1) Test H1 at the storm level, and it is not supported in any basin. This was done with a decision rule fixed in advance and quantified uncertainty.
+(2) Lag analysis shows that in this dataset, the storm-induced cooling only appears after the storm has passed. It's useful guidance for users of the dataset then, the in-storm SST is not measurably contaminated.
+(3) We show that the storm-level association between SST and intensity is very weak. Treating records as independent also makes confidence intervals about 2.5 times too narrow.
+(4) All the code is opened and reproducible.
+
+% ==== TODO ====
 
 \section{Related work} \who{???}
 \note{SST \& max intensity \citep{emanuel1986}}
@@ -126,10 +149,24 @@ The usage of the in-storm SST from this dataset still holds, but just trusting S
 \section{Conclusion \& future work} \who{???}
 \note{recap + H2 as future work}
 
-\section*{Data and code availability} \who{???}
-\note{repo URL + Zenodo}
+% =====================================================================
+\section*{Declarations}
 
-\section*{Author contributions} \who{everyone}
+\paragraph{Data availability.} The original data are available at \url{https://github.com/sydney-machine-learning/cyclonedata-SST-GCM} and the archive referenced there.
+
+\paragraph{Code availability.} Our code, results and figures are available at \url{https://github.com/HugoSpery/ResearchMethodologyMLDM}.
+
+\paragraph{Author contributions.}
+% PLACEHOLDER: fix with the real split
+H.~Retail: conceptualisation, code and statistical analysis.
+H.~Spery: data checks and related work.
+O.~Konstantinov: methods, figures and results.
+O.~Kostenko: discussion, template and proofreading.
+All authors wrote and approved the manuscript.
+
+\paragraph{Use of AI tools.}
+% Keep, adapt or remove according to Soderi's rules
+An AI assistant was used to help write and test the analysis code and to draft parts of the text; all results were checked and the final text was revised by the authors.
 
 \bibliographystyle{plainnat}
 \bibliography{refs}

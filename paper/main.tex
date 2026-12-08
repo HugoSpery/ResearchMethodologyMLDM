@@ -174,12 +174,53 @@ Total             & 71{,}050 & 2{,}497 & 2{,}030 & 2{,}030 & 1{,}850 \\
 
 % === %
 
-\section{Methods} \who{???} % TODO
-\note{one row per storm (LMI)}
-\note{in-storm vs pre-storm SST, lag 5 d}
-\note{$\Delta\rho$ + paired bootstrap}
-\note{robustness: controls, lags, CV}
-\note{pipeline tested on synthetic data}
+\section{Methods}
+
+\subsection{Storm-level sample and variables}
+
+For the main analysis, we used one observation per cyclone rather than treating each six-hourly track record as an independent sample. Each cyclone was represented by the record at which it first reached its lifetime maximum intensity (LMI). The response variable was the maximum sustained wind speed, denoted by $V_{\max}$ and measured in knots. The analytical sample included the 1,850 cyclones with complete values for the variables required by the primary analysis.
+
+For each cyclone, we compared two SST measurements: the SST recorded during the LMI observation and the SST recorded five days before that observation. The five-day lag was selected in advance as the primary comparison. The same cyclones were used for both measurements, allowing the two correlations to be compared in a paired analysis. Analyses were conducted for the pooled sample and separately for each of the four ocean basins.
+
+\subsection{Primary test of H1}
+
+H1 predicts that SST measured before the cyclone is more strongly associated with $V_{\max}$ than SST measured during the cyclone. We measured association using Spearman's rank correlation, which assesses whether two variables tend to increase or decrease together without requiring a linear relationship. We calculated the correlation between $V_{\max}$ and each SST measurement:
+
+\[
+\rho_{\mathrm{in}} =
+\rho_{\mathrm{S}}(\mathrm{SST}_{\mathrm{in}}, V_{\max}),
+\qquad
+\rho_{\mathrm{pre}} =
+\rho_{\mathrm{S}}(\mathrm{SST}_{\mathrm{pre}}, V_{\max}).
+\]
+
+The primary quantity of interest was their difference:
+
+\[
+\Delta\rho = \rho_{\mathrm{pre}} - \rho_{\mathrm{in}}.
+\]
+
+A positive $\Delta\rho$ indicates a stronger rank association for the pre-cyclone SST measurement. We estimated the uncertainty in this difference with a paired bootstrap over cyclones \citep{efron1993,field2007}. For each of 2,000 bootstrap replicates, we sampled cyclones with replacement and used the same resampled cyclones to calculate both correlations. This pairing preserves the relationship between the two SST measurements for each cyclone. We used the 2.5th and 97.5th percentiles of the bootstrap distribution to form a 95\% confidence interval and also calculated a two-sided bootstrap $p$-value. Under the decision rule set for H1, the hypothesis was supported when the entire 95\% confidence interval for $\Delta\rho$ was above zero.
+
+\subsection{Robustness and secondary analyses}
+
+We conducted several additional analyses to assess whether the primary comparison depended on the adjustment variables, lag choice or unit of analysis. First, we calculated a partial Spearman comparison that adjusted for absolute latitude and year. The procedure ranked the variables, removed the linear associations with the ranked control variables, and then compared the residual correlations. We estimated its confidence interval by resampling cyclones 500 times.
+
+Second, we examined alternative SST lags of 1, 2, 3, 7, 10 and 15 days. These tests were exploratory, the five-day lag remained the prespecified primary test. We adjusted the $p$-values for the exploratory lag comparisons using Holm's procedure, separately within each sample group \citep{holm1979}. We also estimated a descriptive lag profile of Spearman correlations across the available days before and after the LMI observation.
+
+Third, we compared the storm-level analysis with a record-level baseline using all available six-hourly observations and the SST measured during each observation. For this baseline, we calculated the correlation and fitted a simple linear regression. To show how repeated observations affect uncertainty, we compared a bootstrap that resampled individual records with a block bootstrap that resampled whole cyclones. The block bootstrap kept all records from a sampled cyclone together. Each version used up to 500 bootstrap replicates.
+
+We also examined the cold-wake pattern as a secondary diagnostic. For each cyclone, we calculated the difference between SST three days after and three days before the LMI observation. We then estimated its Spearman association with $V_{\max}$ and with the cyclone's mean translation speed. Translation speed was calculated from successive track positions. These diagnostic associations were estimated with bootstrap confidence intervals; they were not part of the primary H1 decision rule.
+
+\subsection{Predictive evaluation}
+
+We evaluated out-of-sample prediction with repeated five-fold cross-validation grouped by cyclone. All records from a given cyclone were assigned to the same fold. The linear regression models were evaluated over 10 repetitions. We compared models using in-storm SST alone, pre-cyclone SST at the three-, five- and seven-day lags, and SST combined with absolute latitude and year. Predictive performance was summarized with the coefficient of determination ($R^2$) and root mean squared error (RMSE).
+
+We also evaluated support vector regression (SVR) with a radial basis function kernel \citep{smola2004}. Predictors were standardized within a pipeline before model fitting. The SVR parameters were selected by a three-fold grid search over $C \in \{1, 10, 100\}$, with $\epsilon=2.0$ and $\gamma=\text{scale}$. The SVR evaluation used three repetitions of the outer five-fold cross-validation. The same outer fold assignments were used across feature sets to make their predictive scores comparable \citep{pedregosa2011}.
+
+\subsection{Implementation and software checks}
+
+The analysis was implemented in Python with a fixed random seed of 42. Automated tests using synthetic data checked the data-loading and analysis pipeline. These tests assessed whether the code ran as expected; all reported statistical estimates were calculated from the real cyclone data.
 
 % =====================================================================
 \section{Results}\label{sec:results}

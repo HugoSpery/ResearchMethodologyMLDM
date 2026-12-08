@@ -110,10 +110,27 @@ In terms of contributions, we did:
 (3) We show that the storm-level association between SST and intensity is very weak. Treating records as independent also makes confidence intervals about 2.5 times too narrow.
 (4) All the code is opened and reproducible.
 
-\section{Related work} \who{???} % TODO
-\note{SST \& max intensity \citep{emanuel1986}}
-\note{cold wake \citep{lloyd2011,foltz2018}}
-\note{ML for TCs}
+\section{Related work}
+
+\subsection{Sea surface temperature and cyclone intensity}
+
+Tropical cyclones draw heat and moisture from the ocean through exchanges between the sea surface and the atmosphere. In the potential-intensity framework, sea surface temperature (SST) contributes to the maximum intensity that a cyclone could theoretically reach under a given environment \citep{emanuel1986,demaria1994}. Potential intensity is an upper limit, rather than a prediction of the wind speed that every storm will reach. The observed intensity also depends on atmospheric conditions, such as wind shear and humidity, and on the thermal structure of the ocean below the surface. SST is therefore physically relevant, but it cannot explain cyclone intensity on its own.
+
+Observational studies have also found that the statistical relationship between SST and cyclone intensity varies across regions. Foltz et al. examined cyclone intensification rates in the Atlantic, western North Pacific and eastern Pacific. They found that SST explained different proportions of the variation in intensification across these basins, and linked these differences to local SST patterns, storm-induced cooling and atmospheric conditions \citep{foltz2018}. These results caution against treating the SST--intensity relationship as identical across all ocean basins. The findings concern intensification rates in the basins studied by Foltz et al.; they are not direct estimates of lifetime maximum intensity in the four-basin Cyclone-SST dataset.
+
+\subsection{Ocean cooling and cold wakes}
+
+The ocean is also affected by the passage of a cyclone. The strong wind causes turbulence in the upper ocean, leading to the mixing of the warm water near the surface with the colder water beneath. Mixing can result in cooling of the surface layer and formation of a cold wake in the area of the storm track \citep{price1981}. Cooling can decrease the heat flux from the ocean to the atmosphere and have an effect on the cyclone \citep{schade1999}. The observed SST is therefore part of a two-way relationship: ocean conditions can influence a storm, while the storm can alter the ocean conditions being measured.
+
+The strength of this cooling varies with the storm and the ocean. Earlier work has examined oceanic controls on hurricane intensity, including changes in SST and the subsurface thermal structure \citep{lloyd2011}. Foltz et al. found that the relationship between SST and intensification also depends on the basin and that storm-induced cooling can weaken the association between SST before a storm and subsequent intensification in some regions \citep{foltz2018}. This research provides a physical reason to account for the ocean's response when interpreting statistical relationships between SST and cyclone intensity.
+
+\subsection{Machine learning and tropical cyclone studies}
+
+Machine-learning research on tropical cyclones covers several tasks, including track forecasting, intensity prediction and detection of rapid intensification. For example, Sutar et al. studied deep-learning, ensemble and data-augmentation methods for detecting rapid intensification from cyclone wind intensity and spatial coordinates \citep{sutar2025ri}. Such studies use machine-learning models to learn patterns from cyclone observations. Their prediction results depend on the input data and on how model performance is evaluated.
+
+Wu and Chandra's study is directly related to the present work. They combined six-hourly cyclone best-track observations from the Joint Typhoon Warning Center with sea surface temperature data from NOAA's Optimum Interpolation SST product. Their open dataset covers four ocean basins and includes SST values around cyclone observations. They used linear regression and support vector regression to examine statistical relationships between SST and cyclone intensity, and released the data and code with a tutorial \citep{wu2026cyclone}.
+
+The studies reviewed here establish two points relevant to the present project. SST has a physical connection to cyclone intensity, but the observed statistical relationship can vary between basins and can be affected by storm-induced ocean cooling. Machine learning provides one set of tools for analysing cyclone data, while careful statistical treatment is still needed when the dataset contains many repeated observations from each storm. Building on Wu and Chandra’s open dataset, this study tests whether SST measured before a cyclone is more strongly associated with its peak intensity than SST measured during the storm. It then assesses the stability of this comparison using one observation per cyclone, storm-level uncertainty estimates and cyclone-grouped validation \citep{wu2026cyclone}.
 
 % =====================================================================
 \section{Data}\label{sec:data}

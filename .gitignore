@@ -15,6 +15,7 @@ figures/*synthetic*/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+.idea/
 
 # LaTeX build files (keep .tex, .bib and the final .pdf)
 *.aux

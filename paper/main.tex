@@ -19,6 +19,7 @@
 \usepackage{amsmath,amssymb,graphicx,booktabs,xcolor,adjustbox}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{hyperref}
+\usepackage{float}
 \graphicspath{{../figures/h1/}}
 
 \newif\ifnotes \notestrue
@@ -57,29 +58,14 @@ A storm-level re-analysis of the open Cyclone-SST dataset}
 \maketitle
 
 % =====================================================================
-\ifnotes
-\noindent\textbf{THE STORY IN 6 LINES (everyone reads this first)}
-\note{we expected: SST measured \emph{before} the storm $>$ SST measured \emph{under} it (H1), because the storm cools the water}
-\note{result: H1 NOT supported, anywhere. Pooled $\Delta\rho = -0.012$ [$-0.036$, $+0.012$]}
-\note{why: in this dataset the cold wake shows up only AFTER the storm passes (days +1 to +6), not on day 0 $\rightarrow$ the in-storm SST is not contaminated}
-\note{side findings: (1) SST at peak intensity explains only $\sim$1\% of peak intensity, (2) record-level analysis gives CIs 2.4--2.7$\times$ too narrow, (3) the cold wake grows with intensity and shrinks with storm speed $\rightarrow$ data behave physically}
-\note{tone: null result reported honestly = good research. Don't oversell, don't apologise}
-\note{all numbers below come from results/h1/ (summary.md, h1\_tests.csv, cv\_scores.csv, mechanism.csv, audit.json)}
-\medskip
-\fi
-
-% =====================================================================
 \begin{abstract}
 \budget{150--250 words (Springer); write it LAST | DON'T FORGET TO APPLY "Springer Nature LaTeX Template" on Overleaf.}
-In this time of climate change, many countries find trouble to deal with natural disasters. Their prediction becomes more and more important to prevent huge damages and focus around awareness. When it comes to tropical cyclones (TCs), they main energy source comes from the sea surface temperature (SST).
-Once the cyclone pass, they cool the ocean as if they left a cold wake behind them.
-Using the open Cyclone-SST dataset (Wu and Chandra) that reads the SST at the storm position during its passage, we wanted to test the hypothesis that SST measured five days before the storm has more association
-with intensity than in-storm SST. This in-storm SST could already be cooled by the storm itself, and therefore biased low for the strongest storms.
-We used four basins giving us 1,850 storms, one row per storm at its lifetime maximum intensity, Spearman correlations and a paired bootstrap, with the 5-day lag fixed before looking at the data.
-Because the difference between two correlations is $\Delta\rho = -0.012$ (95\% CI $[-0.036, 0.012]$), and no basin supports it, the overall hypothesis is not supported. 
-The cold wake appears in the data only after 1 to 6 days after the storm, so down to $\rho \approx -0.11$, which explains why the correlation between SST and intensity isn't satisfied. 
-An issue came from treating the 6-hourly records as independent: it gives confidence intervals about 2.5 times too narrow. Therefore, the association itself is seen as very weak because $\rho \approx 0.06$, cross-validated $R^2 \approx 0.01$.
-The usage of the in-storm SST from this dataset still holds, but just trusting SST alone to predict intensity is a very unreliable, and we recommend reporting storm-level statistics with confidence intervals.
+Today in an era of climate change, all states experience many difficulties dealing with their natural catastrophes. The predictability gains more importance nowadays in order to avoid serious damage. Speaking about tropical cyclones (TCs) their main source of energy remains the sea surface temperature (SST). After
+a storm passes through the region, the TC cools the sea leaving the so-called cold wake effect. Using the publicly available Cyclone-SST database (Wu and Chandra) calculating SST from observations on the storm track, we tried to prove our hypothesis that in terms of correlation the five day before SST
+has higher correlation to TCs intensities compared to the SST measured at the moment of passage. Here in-storm SST is likely underestimated because of cooling by the TC. In our analysis, we took into account four basins providing us with 1,850 storms (a row with information about the storm at its peak intensity),
+used Spearman correlations, paired bootstraps, and 5-day fixed lag, before analyzing the data. As $\Delta \rho = -0.012$ (95\% CI [-0.036, 0.012]), and there is no basin supporting the existence of this phenomena we can make conclusions that our hypothesis is not proven. 
+A clear sign of cold wake occurs only on 1-6 days after TC passage in our data thus $\rho \approx -0.11$ explaining the reason of such correlation. The problem was connected with the usage of 6-hours recording as the independent one giving narrower confidence interval twice as. Here the association between 
+intensity and SST is rather week being $\rho \approx 0.06$ and cross-validated $R^2 \approx 0.01$. In our opinion the usage of in-storm SST from this data set remains valid while predicting the intensity based on SST is highly unreliable and must include confidence interval.
 \end{abstract}
 
 \section{Introduction}
@@ -135,24 +121,20 @@ The studies reviewed here establish two points relevant to the present project. 
 % =====================================================================
 \section{Data}\label{sec:data}
 
-By merging the files (one per basin) released by Wu and Chandra \citep{wu2026cyclone} we got further into cleaning steps.
-They combine Joint Typhoon Warning Center (JTWC) best tracks \citep{chu2002jtwc},  with storm centre position and the 1-minute maximum sustained wind (in knots) for every 6 hours,
-alongside with NOAA's daily Optimum Interpolation SST version~2.1 at 0.25$^\circ$ resolution \citep{huang2021oisst}.
-We use the position, wind speed, the -instorm SST (nearest grid cell at the time of the record) and the SST at the same location 1 to 15 days before and after.
+By concatenating all of the files (a file per ocean basin) from \citep{wu2026cyclone}, additional cleaning steps were taken.
+These include a concatenation of data from JTWC best tracks \citep{chu2002jtwc}, including storm centre position and the 1-minute maximum sustained wind (knots) every 6 hours,
+along with NOAA daily Optimum Interpolation SST version~2.1 at 0.25$^\circ$  \citep{huang2021oisst}.
+We have position, wind speed and the -instorm SST (nearest cell) and SST at the same position for 1 to 15 days after.
 
-The four files contain 71,050 rows, and the cleaning steps are implemented in our loader.
-Some data of wind speed was outside the physical range ($-999$ and $999$) were treated as missing:
-2,497 values, of which 223 in the North Indian and 2,274 in the Northwest Pacific file.
-Also removing rows with same storm and time, 59,683 remained without invalid SST value found.
-% -
-With the standard Saffir--Simpson thresholds, we recomputed some categories (tropical depression below 34~kt, 
-tropical storm 34--63~kt, Category~1 64--82~kt, Category~2 83--95~kt, Category~3 96--112~kt, Category~4 113--136~kt,
- Category~5 at least 137~kt) because the original code appears to assign every record below 82~kt to Category~1.
+The four files have 71,050 records each, and the cleaning steps are executed by our loading function.
+Missing data in wind speed outside physical value range of ($-999$ -- $999$) is considered missing: 2,497, of them 223 in the file with North Indian basin and 2,274 in Northwest Pacific one.
+Removal of duplicate rows with the same time and storm gives us 59,683 rows, without any invalid SST value.
 
- For the hypothesis test, the storms whose record at peak intensity has complete SST values were kept, i.e.\
-1,850 storms (180 dropped).
-At peak intensity, 72 are tropical depressions, 840 tropical storms, and 318, 145, 178, 244 and 53 reach Categories~1 to~5:
-it's about half of the storms never reach hurricane strength.
+Using thresholds according to the standard Saffir--Simpson classification, we have recalculated tropical depression < 34~kt, tropical storm between 34 -- 63~kt, Category~1 64--82~kt, Category~2 83--95~kt,
+Category~3 96--112~kt, Category~4 113 -- 136~kt and Category~5 $\geq 137~\mathrm{kt}$, since apparently the old algorithm categorizes everything below 82~kt as Cat.~1.
+
+For the hypothesis testing only the storms with full set of data of SST during the peak intensities were taken into account, that is to say 1,850 records (180 records excluded).
+From those, during peak intensities there are 72 Tropical depressions, 840 Tropical storms; 318, 145, 178, 244 and 53 storms reaching Cat. 1--Cat. 5: approximately half of them do not reach hurricane category.
 
 \begin{table}[t]
 \centering
@@ -178,59 +160,104 @@ Total             & 71{,}050 & 2{,}497 & 2{,}030 & 2{,}030 & 1{,}850 \\
 
 \subsection{Storm-level sample and variables}
 
-For the main analysis, we used one observation per cyclone rather than treating each six-hourly track record as an independent sample. Each cyclone was represented by the record at which it first reached its lifetime maximum intensity (LMI). The response variable was the maximum sustained wind speed, denoted by $V_{\max}$ and measured in knots. The analytical sample included the 1,850 cyclones with complete values for the variables required by the primary analysis.
+In the main analysis, however, we utilized one observation per cyclone, rather than treating each of the 
+six-hourly tracks of observations independently. In this case, we utilized the observation at which each cyclone attained 
+its lifetime maximum intensity (LMI). The response variable in the regression model was the maximum sustained wind 
+speed denoted by $V_{\max}$ in knots. The analytical sample comprised of the 1,850 cyclones having all the 
+values for the variables included in the primary analysis.
 
-For each cyclone, we compared two SST measurements: the SST recorded during the LMI observation and the SST recorded five days before that observation. The five-day lag was selected in advance as the primary comparison. The same cyclones were used for both measurements, allowing the two correlations to be compared in a paired analysis. Analyses were conducted for the pooled sample and separately for each of the four ocean basins.
+In this case, two SST measures were compared for each cyclone; the SST value for the day of LMI observation and the 
+SST value for five days prior to this observation date. Five days lag period was chosen ex ante as the primary measure 
+of SST. Both comparisons were carried out using the same set of cyclones, making it possible to carry out paired 
+correlation analyses. Analyses were done on the pooled sample and for each of the four ocean basins separately.
 
 \subsection{Primary test of H1}
 
-H1 predicts that SST measured before the cyclone is more strongly associated with $V_{\max}$ than SST measured during the cyclone. We measured association using Spearman's rank correlation, which assesses whether two variables tend to increase or decrease together without requiring a linear relationship. We calculated the correlation between $V_{\max}$ and each SST measurement:
+Hypothesis 1 (H1): $\mathrm{SST}_{\mathrm{in}}$ is less correlated with $V_{\max}$ than $\mathrm{SST}_{\mathrm{pre}}$. We used 
+the Spearman’s rank correlation to quantify correlation and check for increase or decrease of two variables. 
+We computed correlation of $\mathrm{SST}$ with respect to $V_{\max}$ as follows:
 
-\[
+\begin{gather}
 \rho_{\mathrm{in}} =
-\rho_{\mathrm{S}}(\mathrm{SST}_{\mathrm{in}}, V_{\max}),
-\qquad
+\rho_{\mathrm{S}}(\mathrm{SST}_{\mathrm{in}}, V_{\max}),\\
 \rho_{\mathrm{pre}} =
 \rho_{\mathrm{S}}(\mathrm{SST}_{\mathrm{pre}}, V_{\max}).
-\]
+\end{gather}
 
-The primary quantity of interest was their difference:
+The main quantity to test is:
 
 \[
-\Delta\rho = \rho_{\mathrm{pre}} - \rho_{\mathrm{in}}.
+\Delta \rho = \rho_{\mathrm{pre}} - \rho_{\mathrm{in}}.
 \]
 
-A positive $\Delta\rho$ indicates a stronger rank association for the pre-cyclone SST measurement. We estimated the uncertainty in this difference with a paired bootstrap over cyclones \citep{efron1993,field2007}. For each of 2,000 bootstrap replicates, we sampled cyclones with replacement and used the same resampled cyclones to calculate both correlations. This pairing preserves the relationship between the two SST measurements for each cyclone. We used the 2.5th and 97.5th percentiles of the bootstrap distribution to form a 95\% confidence interval and also calculated a two-sided bootstrap $p$-value. Under the decision rule set for H1, the hypothesis was supported when the entire 95\% confidence interval for $\Delta\rho$ was above zero.
+If $\Delta \rho > 0$, this indicates that there is a better rank correlation of $\mathrm{SST}_{\mathrm{pre}}$. 
+To account for statistical uncertainty of $\Delta \rho$, we applied a paired bootstrap approach for 
+cyclones \citep{efron1993, field2007}. For each of 2,000 replicates in a bootstrap approach, we have drawn 
+with replacement cyclones from a bootstrap dataset. By doing that, we have computed for each resampled cyclone $\mathrm{SST}_{\mathrm{in}}$ and $\mathrm{SST}_{\mathrm{pre}}$ correlations. 
+Then by subtracting them from each other, we obtained bootstrapped distribution of $\Delta \rho$. The 95\% bootstrap 
+confidence interval was generated with 2.5th and 97.5th percentiles of $\Delta \rho$ values. And also we computed the two-sided $p$-value in a bootstrap approach. With our decision rule to accept H1, we accepted this hypothesis if all of $\Delta \rho$ values were larger than 0.
 
 \subsection{Robustness and secondary analyses}
 
-We conducted several additional analyses to assess whether the primary comparison depended on the adjustment variables, lag choice or unit of analysis. First, we calculated a partial Spearman comparison that adjusted for absolute latitude and year. The procedure ranked the variables, removed the linear associations with the ranked control variables, and then compared the residual correlations. We estimated its confidence interval by resampling cyclones 500 times.
+In further steps, we explored whether the main analysis depended 
+on the adjusting factors, lag time, or unit of analysis. First, we computed an adjusted 
+partial comparison using Spearman rank correlation that adjusted for absolute latitude 
+and year. It involves ranking the variables of interest, removing linear relationships 
+with the ranked adjusting factors, and comparing their residual ranks. Confidence 
+intervals for this comparison are estimated through resampling cyclones 500 times. 
 
-Second, we examined alternative SST lags of 1, 2, 3, 7, 10 and 15 days. These tests were exploratory, the five-day lag remained the prespecified primary test. We adjusted the $p$-values for the exploratory lag comparisons using Holm's procedure, separately within each sample group \citep{holm1979}. We also estimated a descriptive lag profile of Spearman correlations across the available days before and after the LMI observation.
+Second, we explored different SST lag times of 1, 2, 3, 7, 10, and 15 days. This 
+was exploratory analysis, while five days' lag time remains primary. The $p$-values 
+of this comparison are adjusted according to Holm procedure, separately for 
+each sample population \citep{holm1979}. In addition, we estimated the lag profile of Spearman's 
+correlation across available days before and after LMI observation. 
 
-Third, we compared the storm-level analysis with a record-level baseline using all available six-hourly observations and the SST measured during each observation. For this baseline, we calculated the correlation and fitted a simple linear regression. To show how repeated observations affect uncertainty, we compared a bootstrap that resampled individual records with a block bootstrap that resampled whole cyclones. The block bootstrap kept all records from a sampled cyclone together. Each version used up to 500 bootstrap replicates.
+Third, we made a comparison between storm-level and record-level bases. For record-level 
+base, we compute the correlation and fit a linear model. By making two bootstraps 
+one individual observations sampling without replacement, and another sampling without 
+replacement cyclones (blocking bootstrap), we showed how does the repeated 
+measurements of individual observations impact the confidence interval. Block 
+bootstrap samples are consisting of all observations of cyclone that is sampled. All 
+of our bootstraps were run up to 500 times. 
 
-We also examined the cold-wake pattern as a secondary diagnostic. For each cyclone, we calculated the difference between SST three days after and three days before the LMI observation. We then estimated its Spearman association with $V_{\max}$ and with the cyclone's mean translation speed. Translation speed was calculated from successive track positions. These diagnostic associations were estimated with bootstrap confidence intervals; they were not part of the primary H1 decision rule.
+Further, we studied the cold-wake phenomena as a second-order diagnostics. For each 
+cyclone we computed the difference of SST of three days after LMI observation and three 
+days before. Estimated Spearman's association with both, $V_{\max}$ and mean cyclone translation speed. 
+Translation speed was computed as a speed of movement between successive positions. 
+Diagnostic associations were estimated using bootstrap confidence intervals. It does not pertain 
+to H1 hypothesis test.
 
 \subsection{Predictive evaluation}
 
-We evaluated out-of-sample prediction with repeated five-fold cross-validation grouped by cyclone. All records from a given cyclone were assigned to the same fold. The linear regression models were evaluated over 10 repetitions. We compared models using in-storm SST alone, pre-cyclone SST at the three-, five- and seven-day lags, and SST combined with absolute latitude and year. Predictive performance was summarized with the coefficient of determination ($R^2$) and root mean squared error (RMSE).
+Predictive evaluation using repeated five-fold cross-validation by cyclone was considered. 
+All observations for any given cyclone were included in one fold. 
+For the linear regression models, we computed the performance measure in 10 different times. 
+We tried to evaluate models with in-storm SST, previous SST up to three days before cyclone activity, 
+up to five days and up to seven days before cyclone activity, and finally SST with absolute latitude 
+and calendar year. Predictive evaluation was measured by $R^2$ and RMSE.
 
-We also evaluated support vector regression (SVR) with a radial basis function kernel \citep{smola2004}. Predictors were standardized within a pipeline before model fitting. The SVR parameters were selected by a three-fold grid search over $C \in \{1, 10, 100\}$, with $\epsilon=2.0$ and $\gamma=\text{scale}$. The SVR evaluation used three repetitions of the outer five-fold cross-validation. The same outer fold assignments were used across feature sets to make their predictive scores comparable \citep{pedregosa2011}.
+For predictive evaluation of support vector regression (SVR) \citep{smola2004} with a 
+radial basis function kernel, we created a pipeline and standardized predictors. 
+Parameters of SVR were tuned by three-fold cross validation with $C \in \{1, 10, 100\}$, $\epsilon=2.0$, 
+$\gamma=\text{scale}$. To evaluate SVR, we made three repetitions of five-fold cross validation. 
+To have predictive scores of SVR comparable with each other by feature set, we used
+the same folds in outer loop \citep{pedregosa2011}.
 
 \subsection{Implementation and software checks}
 
-The analysis was implemented in Python with a fixed random seed of 42. Automated tests using synthetic data checked the data-loading and analysis pipeline. These tests assessed whether the code ran as expected; all reported statistical estimates were calculated from the real cyclone data.
+The analysis was implemented using Python language with fixed random state of 42. 
+Using artificial data we tested code for correct operation. It helped us
+to check that our pipeline works correctly; all statistics were computed on real data.
 
 % =====================================================================
 \section{Results}\label{sec:results}
 
 \subsection{Replication of the record-level analysis}
 
-In the original setting, in-storm SST and wind speed have an association noted as weak and negative with all the 
-records pulled: Spearman $\rho = -0.133$, Pearson $r = -0.025$, in-sample $R^2 = 0.001$ (Table~\ref{tab:baseline}).
-In every basin, the correlation is negative. And by resampling whole storms, the confidence intervals obtained are 2.4 to 2.7 times
-wider than those obtained by treating records as independent.
+In the initial setting, the relationship between in-storm SST and wind speed is found to be weak and negative for all 
+of the collected records: Spearman $\rho=-0.133$, Pearson $r=-0.025$, in-sample $R^2=0.001$ (Table~\ref{tab:baseline}). In each basin, 
+this correlation is negative. Moreover, using resampling of the entire storms, we obtain confidence intervals that are
+2.4 to 2.7 times wider than confidence intervals that use independence of the records.
 
 \begin{table}[t]
 \centering
@@ -251,15 +278,19 @@ South Pacific     & 9{,}506  & 386     & $-0.178$ & [$-0.196$, $-0.160$] & [$-0.
 
 \subsection{Association from 15 days before to 15 days after the storm}
 
-Figure~\ref{fig:lag} shows the correlation between peak intensity and the SST at the same location, from 15 days before to 15 days after the record.
-In the sample, correlation is small and positive before the storm: it increases from about zero at $-15$~days to 0.070 at $-3$~days, and equals 0.059 on day~0.
+Figure~\ref{fig:lag} shows the correlation between peak intensity and the SST at the same location, from 15 days 
+before to 15 days after the record.
+In the sample, correlation is small and positive before the storm: it increases from about zero at $-15$~days 
+to 0.070 at $-3$~days, and equals 0.059 on day~0.
 It then drops sharply right after the storm's passage and reaches about $-0.11$ between $+4$ and $+6$~days, before
 partially recovering.
-As a pattern, the same shape appears in the four basins, with differences before day~0: South Pacific shows almost no correlation before the storm,
+As a pattern, the same shape appears in the four basins, with differences before day~0: South Pacific shows 
+almost no correlation before the storm,
 whereas in the Northwest Pacific it only rises in the last days before day~0.
-The key observation is that the drop starts after day~0, not before it: the in-storm SST behaves like the pre-storm values, not like the post-storm ones.
+The key observation is that the drop starts after day~0, not before it: 
+the in-storm SST behaves like the pre-storm values, not like the post-storm ones.
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=\linewidth]{h1_lag_profile.png}
   \caption{Spearman correlation between the SST at the location of lifetime maximum intensity and the intensity itself, with SST taken from 15 days before (negative values) to 15 days after (positive values) the record. Shaded band: 95\% bootstrap interval; grey area: after the storm's passage. Red: in-storm SST used in the original paper; green: our primary pre-storm lag (5 days).}
@@ -268,15 +299,19 @@ The key observation is that the drop starts after day~0, not before it: the in-s
 
 \subsection{Test of H1}
 
-Table~\ref{tab:h1} and Figure~\ref{fig:forest} give the results of the primary test. In the pooled sample, $\Delta\rho = -0.012$ (95\% CI $[-0.036, 0.012]$, $p = 0.31$): \textbf{H1 is not supported}, 
-and it is not supported in any individual basin either. It's a slightly negative difference, meaning that pre-storm SST is a little less
-associated with intensity than in-storm SST.
-Northwest Pacific shows the largest difference in the direction opposite to H1 ($-0.063$, $[-0.132, 0.000]$, $p = 0.055$); with controls, its interval just excludes zero.
-Because it has the smallest number of storms (327), we do not over-interpret it.
+Results for the main hypothesis test are shown in Table~\ref{tab:h1} and Figure~\ref{fig:forest}.
+In the pooled sample $\Delta \rho = -0.012$ (95\%CI \ {$-0.036$, $0.012$}, p=0.31). \textbf{Hypothesis H1 is not supported} 
+and neither of individual basins supports this hypothesis. 
+This is a very small negative difference, suggesting that pre-storm SST is somewhat less 
+associated with storm intensity compared to in-storm SST.
+The greatest negative value is shown by Northwest Pacific basin ($-0.063$, \ {$-0.132$, 0.000}, p=0.055). 
+With controls applied, its confidence interval is barely different from 0. 
+This basin has the smallest sample size (327 cases), which makes us not attach too much significance to its results.
 
-Among the exploratory lags, the differences at 1, 2 and 3 days are slightly positive but not significant.
-The only significant result after Holm correction is at 15 days, again in the direction opposite to H1: $\Delta\rho = -0.061$ ($[-0.093, -0.030]$, adjusted $p = 0.003$).
-SST measured two weeks earlier is less informative than in-storm SST.
+For exploratory lags, all the differences between 1 and 3 days before the storms were positive but insignificant.
+Only one significant result was found among exploratory lags, that is at 15 days lag, again in the opposite direction from H1: 
+$\Delta \rho = -0.061$ (\ {$-0.093$, $-0.030$}, adjusted p=0.003).
+Two-week-old measurements of SST are less associated with intensity.
 
 \begin{table}[t]
 \centering
@@ -342,13 +377,19 @@ Pre-storm SST (5 d) + $|$lat$|$ + year & 0.026 & 31.86 & 0.017  & 32.01 \\
 
 \subsection{Mechanism: when does the ocean cool?}
 
-The water under the storm on day~0 is on average 0.24~$^\circ$C cooler than five days earlier, but this difference is not related to intensity: $\rho = 0.026$ ($[-0.021, 0.072]$), and it is not significant in any basin (Figure~\ref{fig:mech}, left).
-Strong storms therefore do not sit on water that is already cooled on day~0.
-The cold wake, by contrast, is clearly visible: three days after the storm the SST is on average 0.59~$^\circ$C lower than three days before, and the cooling is larger for stronger storms ($\rho = -0.203$, $[-0.245, -0.159]$), in all four basins ($\rho$ between $-0.14$ and $-0.24$).
-Faster storms cool the ocean less ($\rho = 0.108$, $[0.063, 0.154]$ in the pooled sample), significantly so in the two Indian Ocean basins but not in the Pacific basins.
-By category (Figure~\ref{fig:mech}, right), the median cooling increases from tropical depressions and storms (about $-0.35~^\circ$C) to Category~2 (about $-0.7~^\circ$C), with no clear further increase for Categories~3 to~5.
+The water under the storm on day~0 is on average 0.24~$^\circ$C cooler than five days earlier, 
+but this difference is not related to intensity: $\rho = 0.026$ ($[-0.021, 0.072]$), 
+and it is not significant in any basin (Figure~\ref{fig:mech}, left).
+Strong storms therefore don't sit on water which is already cooled on day 0.
+The cold wake, by contrast, is clearly visible: three days after the storm the SST is on average 0.59~$^\circ$C 
+lower than three days before, and the cooling is larger for stronger storms ($\rho = -0.203$, $[-0.245, -0.159]$), 
+in all four basins (rho between -0.14 and -0.24).
+Faster storms cool the ocean less ($\rho = 0.108$, $[0.063, 0.154]$ in the pooled sample), significantly so in the 
+two Indian Ocean basins but not in the Pacific basins.
+By category (Figure~\ref{fig:mech}, right), the median cooling increases from tropical depressions and storms 
+(about $-0.35~^\circ$C) to Category~2 (about $-0.7~^\circ$C), with no further increase for Categories~3 to 5.
 
-\begin{figure}[t]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.8\linewidth]{h1_mechanism.png}
   \caption{SST differences by category at lifetime maximum intensity. Left: in-storm minus pre-storm SST (5 days). Right: cold wake, i.e.\ SST three days after minus three days before. Boxes show the interquartile range and the median; whiskers exclude outliers; the number of storms is given under each category.}
@@ -359,66 +400,70 @@ By category (Figure~\ref{fig:mech}, right), the median cooling increases from tr
 \section{Discussion}\label{sec:discussion}
 
 \paragraph{Answer to the research question.}
-Pre-storm SST is not more strongly associated with peak intensity than in-storm SST, neither in the pooled sample nor in any basin.
-Our hypothesis relied on the premise that the in-storm SST is already cooled by the storm.
+Pre-storm SST is not more strongly associated with peak intensity than in-storm SST in the pooled sample or in any of the basins.
+Our hypothesis was based on the assumption that the in-storm SST is already been cooled by the storm.
 The mechanism checks show that the cooling is real and increases with intensity, but that in this dataset it only appears
-from the day after the storm's passage.
-Several factors may explain this delay, but we did not test them.
+from the day after the storm had passed.
+Several factors could account for this delay, we just didn't test any of them.
 OI-SST version~2.1 combines infrared satellite measurements with in situ observations \citep{huang2021oisst}; infrared
 sensors cannot see through the dense clouds of a cyclone, so the value under the storm likely relies on interpolation from
 earlier days.
-The product is also daily and smoothed at $^\circ$, while the record falls at a single moment of the day.
+The product is also daily and smoothed at $^\circ$, the record being at a single point in the day.
 The cold wake is strongest behind the storm and to the right of its track \citep{price1981}, whereas the dataset 
-samples the grid cell of the centre.
-Finally, the mixing that produces the wake takes time to develop.
+samples the grid cell at the centre.
+Finally the mixing which produces the wake takes time to develop.
 
 \paragraph{Implications for users of the dataset.}
-For users of the Cyclone-SST dataset, this is good news: the in-storm SST can reasonably be used as a proxy of the conditions met by the storm.
-The bias we were looking for exists, but it lies in the post-passage SST columns.
-Those columns should therefore not be used as predictors of intensity without accounting for the storm's own influence.
+For users of the Cyclone-SST dataset this is good news as the in-storm SST can be used as a reasonable proxy for the conditions the storm actually experienced.
+The bias we were after is there, it's just in the post-passage SST columns.
+Those columns should therefore not be used as predictors of intensity without taking into account the storm's own effect.
 
 \paragraph{A weak association.}
-More fundamentally, the SST at peak intensity explains only about 1\% of the variance of peak intensity.
-This is of the same order as the values found by Foltz et al.\ for intensification rates (from less than 3\% to 17\% depending on the basin) \citep{foltz2018}.
-It is consistent with SST acting as a necessary condition and an upper bound rather than a predictor \citep{emanuel1986,demaria1994}: vertical wind shear, humidity, upper-ocean heat content and storm duration determine how close a storm gets to its potential.
-The upper envelope visible in Figure~\ref{fig:scatter} supports this interpretation.
+More fundamentally the SST at peak intensity accounts for only about 1% of the variance in peak intensity.
+This is of the same order as the intensification rates found by Foltz et al. (from less than 3% to 17% depending on the basin) \citep{foltz2018}.
+It's consistent with SST acting as a necessary condition and an upper bound rather than a predictor \citep{emanuel1986,demaria1994} (i.e. vertical wind shear, humidity, upper ocean heat content and storm duration all determine how close a storm gets to its potential).
+The upper envelope shown in Figure~\ref{fig:scatter} supports this interpretation.
 
 \paragraph{Comparison with the original study.}
-The positive association reported by Wu and Chandra does not appear as a monotonic relationship in our analysis: it is very weak at the storm level ($\rho \approx 0.06$) and negative at the record level ($\rho = -0.13$).
-Their conclusion may rather reflect the upper envelope, the strongest storms occurring only over warm water, which is a different question from a correlation.
-More generally, record-level and storm-level analyses lead to opposite signs and very different interval widths.
-Any reported correlation should therefore state its unit of analysis and come with a confidence interval.
-These remarks are not meant to diminish the original work, whose open data and code made the present study possible.
+The positive association found by Wu and Chandra is not at all a monotonic one in our analysis. It's extremely weak at the storm level (rho approx 0.06) and actually negative at the record level (rho = -0.13).
+Their conclusion may well be reflecting the upper envelope, the most intense storms occurring only over warm water. That's a different question to a correlation.
+More generally the record level and storm level analyses give quite the opposite signs and have very different interval widths.
+Any reported correlation should therefore state its unit of analysis and be accompanied by a confidence interval.
+These comments in no way seek to detract from the original work (which would have been impossible without the open data and code).
 
 \paragraph{Comparison with previous observations.}
-The increase of the cold wake with intensity up to about Category~2, followed by no clear further increase, is consistent with the observations of Lloyd and Vecchi \citep{lloyd2011}.
-The faster recovery of the ocean under fast-moving storms also matches the expected physical behaviour \citep{price1981}, which supports the consistency of the data and of our processing.
+The increase in cold wake intensity to about Category 2, followed by no further obvious increase, is in line with the observations of Lloyd and Vecchi \citep{lloyd2011}.
+The faster recovery of the ocean under fast moving storms is also consistent with the expected physical behaviour \citep{price1981} which again supports the consistency of the data and of our processing.
 
 \paragraph{The Northwest Pacific case.}
-The Northwest Pacific shows a borderline effect in the direction opposite to H1.
-It is the smallest sample (327 storms), and none of its exploratory lags remains significant after correction (at 7~days, raw $p = 0.016$ but adjusted $p = 0.096$).
-We therefore consider it noise unless it is replicated.
+The NW Pacific shows a borderline effect in the other direction to H1.
+It's the smallest sample (327 storms) and none of the exploratory lags remain significant after correction (7 days, raw p=0.016, adjusted p=0.096).
+We therefore consider it noise unless it's replicated.
 
 \paragraph{Limitations.}
-Our study has several limitations.
-SST is taken from a single grid cell, without averaging around or to the right of the track.
-The daily infrared-based SST product may hide part of the cooling under clouds.
-Best-track wind speeds are uncertain, especially for older records, and rounded to 5~kt.
-We study peak intensity only, not intensification rates, and we include no atmospheric or sub-surface ocean predictors.
-The dataset covers four basins, without the Atlantic or the eastern Pacific.
-We could not replicate the original regressions exactly, since their settings are not reported.
+Our study has a number of limitations.
+SST is from a single grid cell (no averaging in around or to the right of the track).
+The daily infrared based SST product will in fact mask some of the cooling that occurs under clouds.
+Best track wind speeds are all uncertain (particularly the older records) and are rounded to the nearest 5kt.
+We're looking at peak intensity only, not intensification rates and we're including no atmospheric or sub-surface ocean predictors.
+The dataset covers four basins (no Atlantic, no eastern Pacific).
+We weren't able to exactly replicate the original regressions as their settings aren't reported.
 Finally, all our results are correlations and do not establish causal relationships.
 
 % =====================================================================
 \section{Conclusion and future work}\label{sec:conclusion}
 
-We asked whether the SST measured before a tropical cyclone arrives is more strongly associated with its peak intensity than the SST measured under it, as stored in the open Cyclone-SST dataset.
-With a hypothesis and a lag fixed in advance and a storm-level test on 1,850 storms, the answer is no ($\Delta\rho = -0.012$, 95\% CI $[-0.036, 0.012]$).
-In this dataset, the storm-induced cooling only appears after the storm's passage, so the in-storm SST is not measurably contaminated.
-The association between SST and intensity is nonetheless very weak (about 1\% of explained variance), and resampling at the storm level is needed to obtain honest confidence intervals, which are about 2.5 times wider than naive ones.
+We asked whether the SST measured prior to the arrival of a TC is more strongly correlated with its peak intensity than the SST measured under it (as stored in the open Cyclone-SST dataset).
+With a hypothesis and a lag fixed in advance and a storm level test on 1,850 storms the answer is no (Delta rho = -0.012, 95% CI [-0.036, 0.012]).
+In this dataset the storm induced cooling only appears after the storm has passed so the in-storm SST is not measurably contaminated.
+The SST/intensity relationship is still very weak (just about 1% of the variance explained) and resampling at the storm level is required to get honest confidence intervals which are roughly 2.5 times wider than the naive ones.
 
-Several extensions follow naturally: modelling SST as an upper bound on intensity, for instance with quantile regression of the upper tail linked to potential intensity; repeating the test with microwave SST, which sees through clouds, to check whether OI-SST hides the cooling on day~0; averaging SST around and to the right of the track; adding atmospheric predictors such as wind shear and humidity, as well as upper-ocean heat content; studying intensification rates rather than peak intensity; and using pre-storm SST as an input to rapid-intensification models \citep{sutar2025ri}.
-
+Several extensions are fairly straightforward: model SST as an upper bound on intensity 
+(e.g. quantile regression of the upper tail of the intensity distribution to potential intensity); 
+repeat the test with microwave SST (which sees through the clouds) to see if OI-SST is in fact hiding
+the cooling on day 0; average SST around and to the right of the track; add in atmospheric predictors
+ (wind shear, humidity etc) as well as upper ocean heat content; look at intensification rates rather 
+ than peak intensity; and use pre-storm SST as an input to the RI models \citep{sutar2025ri}.
 % =====================================================================
 \section*{Declarations}
 
@@ -434,7 +479,6 @@ O.~Kostenko: discussion, template and proofreading.
 All authors wrote and approved the manuscript.
 
 \paragraph{Use of AI tools.}
-% Keep, adapt or remove according to Soderi's rules
 An AI assistant was used to help write and test the analysis code and to draft parts of the text; all results were checked and the final text was revised by the authors.
 
 \bibliographystyle{plainnat}

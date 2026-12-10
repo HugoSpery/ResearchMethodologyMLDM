@@ -4,6 +4,10 @@
 
 A re-analysis of the open **Cyclone-SST dataset** (Wu & Chandra, 2026), testing whether the reported link between sea surface temperature (SST) and tropical cyclone intensity holds up once storm-induced ocean cooling, repeated observations of the same storm, and model evaluation are handled properly.
 
+## Final Paper
+
+[The final paper here is accessible by clicking **here**.](./ResearchMethodology_CycloneSST_Report.pdf)
+
 ## Research question
 
 > Is tropical cyclone intensity better explained by the SST **before** the storm arrives than by the SST measured **under** the storm? Does SST constrain the **upper bound** of intensity rather than its average?

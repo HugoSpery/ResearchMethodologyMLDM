@@ -1,0 +1,46 @@
+VENUE.TXT -- Research Methodology group project (UJM, M1 MLDM)
+Project: "Does storm-induced ocean cooling bias the SST-intensity relationship?
+         A storm-level re-analysis of the open Cyclone-SST dataset"
+Authors: H. Retail, H. Spery, O. Konstantinov, O. Kostenko
+Date of this file: 10 December 2026
+
+======================================================================
+1. IDENTIFIED VENUE
+======================================================================
+
+Venue name   : Stochastic Environmental Research and Risk Assessment (SERRA)
+Type         : Peer-reviewed journal (not a conference)
+Publisher    : Springer (Springer Nature)
+ISSN         : 1436-3240 (print), 1436-3259 (online)
+Homepage     : https://link.springer.com/journal/477
+Article type : Technical note
+Track        : Not applicable (SERRA is a journal, so there are no
+               conference tracks).
+
+======================================================================
+2. WHY THIS VENUE IS APPROPRIATE
+======================================================================
+
+We picked SERRA because the paper we are redoing came out there. Wu and Chandra had their cyclone and SST work published in it this year, so it made sense to send a follow up back to the same place. Readers who saw the first one would probably notice ours too.
+
+The journal does stuff on probabilistic methods in environmental stuff and risk assessment, which lines up with what we are doing on storm level resampling and bootstrap intervals. Tropical cyclones count as a natural hazard, and they seem open to data driven work since they already took the original ML paper. It also lists technical notes, and ours is short with one main idea and open code.
+
+======================================================================
+3. HOW WE DISCOVERED THE VENUE
+======================================================================
+
+We found it just by looking at the citation for the base paper. After that we checked the Springer page for scope and rules, and noticed they had a LaTeX template on Overleaf that we ended up using.
+
+======================================================================
+4. HOW WE VERIFIED REPUTATION AND RELEVANCE
+======================================================================
+
+On reputation we looked at a few things around December. Springer Nature puts it out, it has been running since 1999 with proper ISSNs, and library lists call it peer reviewed. It shows up in Web of Science and Scopus, and the numbers sit around a CiteScore near 6 and an impact factor in the low 4s depending on the source. The categories cover environmental sciences and statistics, so the topic fits. The original paper getting in there already shows the editors accept this kind of cyclone SST question.
+
+We still have to be careful though because the metrics came from aggregator sites and we never emailed the editors or anything. This is only a course project so we did not actually submit.
+
+======================================================================
+5. TEMPLATE AND SOURCES
+======================================================================
+
+The template was the Springer Nature one with the mathphys num option, done on Overleaf, and the files are in the paper folder. Most of the checks came from the journal homepage, some library records, and the usual ranking pages like Exaly and SciJournal.

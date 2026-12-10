@@ -6,7 +6,7 @@ A re-analysis of the open **Cyclone-SST dataset** (Wu & Chandra, 2026), testing 
 
 ## Final Paper
 
-[The final paper here is accessible by clicking **here**.](./ResearchMethodology_CycloneSST_Report.pdf)
+The final paper here is accessible by clicking [**here**](./paper/ResearchMethodology_CycloneSST_Report.pdf).
 
 ## Research question
 

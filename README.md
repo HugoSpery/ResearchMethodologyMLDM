@@ -104,3 +104,7 @@ Useful options: `--data-dir PATH` (CSV folder), `--n-boot 5000`, `--no-svr`, `--
 ## Acknowledgements
 
 Base dataset and tutorial code by Jingyang Wu and Rohitash Chandra (UNSW Sydney / Pingla Institute). Cyclone tracks from JTWC; SST from NOAA OI-SST v2.1.
+
+## Slides
+
+Link : https://canva.link/cf6ykgq22bpvgth
